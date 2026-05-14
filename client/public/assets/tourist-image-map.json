@@ -1,0 +1,1954 @@
+{
+  "places_count": 163,
+  "categories": [
+    "Beach",
+    "garden",
+    "Hill Station",
+    "Historical Monuments",
+    "National_park",
+    "Temple"
+  ],
+  "images_per_category": {
+    "Beach": 536,
+    "garden": 561,
+    "Hill Station": 148,
+    "Historical Monuments": 1232,
+    "National_park": 240,
+    "Temple": 688
+  },
+  "place_mappings": {
+    "AP001": {
+      "category": "Hill Station",
+      "images": [
+        "tourist-destination-images/hill_station/hill_station_0.jpg",
+        "tourist-destination-images/hill_station/hill_station_1.jpg",
+        "tourist-destination-images/hill_station/hill_station_2.jpg",
+        "tourist-destination-images/hill_station/hill_station_3.jpg",
+        "tourist-destination-images/hill_station/hill_station_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "AP005": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "AP015": {
+      "category": "Hill Station",
+      "images": [
+        "tourist-destination-images/hill_station/hill_station_0.jpg",
+        "tourist-destination-images/hill_station/hill_station_1.jpg",
+        "tourist-destination-images/hill_station/hill_station_2.jpg",
+        "tourist-destination-images/hill_station/hill_station_3.jpg",
+        "tourist-destination-images/hill_station/hill_station_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "AR010": {
+      "category": "National_park",
+      "images": [
+        "tourist-destination-images/national_park/national_park_0.jpg",
+        "tourist-destination-images/national_park/national_park_1.jpg",
+        "tourist-destination-images/national_park/national_park_2.jpg",
+        "tourist-destination-images/national_park/national_park_3.jpg",
+        "tourist-destination-images/national_park/national_park_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "ASS006": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "BHR010": {
+      "category": "Hill Station",
+      "images": [
+        "tourist-destination-images/hill_station/hill_station_0.jpg",
+        "tourist-destination-images/hill_station/hill_station_1.jpg",
+        "tourist-destination-images/hill_station/hill_station_2.jpg",
+        "tourist-destination-images/hill_station/hill_station_3.jpg",
+        "tourist-destination-images/hill_station/hill_station_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "CHT010": {
+      "category": "National_park",
+      "images": [
+        "tourist-destination-images/national_park/national_park_0.jpg",
+        "tourist-destination-images/national_park/national_park_1.jpg",
+        "tourist-destination-images/national_park/national_park_2.jpg",
+        "tourist-destination-images/national_park/national_park_3.jpg",
+        "tourist-destination-images/national_park/national_park_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "GOA_N005": {
+      "category": "Beach",
+      "images": [
+        "tourist-destination-images/beach/beach_0.jpg",
+        "tourist-destination-images/beach/beach_1.jpg",
+        "tourist-destination-images/beach/beach_2.jpg",
+        "tourist-destination-images/beach/beach_3.jpg",
+        "tourist-destination-images/beach/beach_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "GOA_N010": {
+      "category": "garden",
+      "images": [
+        "tourist-destination-images/garden/garden_0.jpg",
+        "tourist-destination-images/garden/garden_1.jpg",
+        "tourist-destination-images/garden/garden_2.jpg",
+        "tourist-destination-images/garden/garden_3.jpg",
+        "tourist-destination-images/garden/garden_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "GOA_N015": {
+      "category": "Beach",
+      "images": [
+        "tourist-destination-images/beach/beach_0.jpg",
+        "tourist-destination-images/beach/beach_1.jpg",
+        "tourist-destination-images/beach/beach_2.jpg",
+        "tourist-destination-images/beach/beach_3.jpg",
+        "tourist-destination-images/beach/beach_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "GOA_S010": {
+      "category": "National_park",
+      "images": [
+        "tourist-destination-images/national_park/national_park_0.jpg",
+        "tourist-destination-images/national_park/national_park_1.jpg",
+        "tourist-destination-images/national_park/national_park_2.jpg",
+        "tourist-destination-images/national_park/national_park_3.jpg",
+        "tourist-destination-images/national_park/national_park_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "GOA_S015": {
+      "category": "Beach",
+      "images": [
+        "tourist-destination-images/beach/beach_0.jpg",
+        "tourist-destination-images/beach/beach_1.jpg",
+        "tourist-destination-images/beach/beach_2.jpg",
+        "tourist-destination-images/beach/beach_3.jpg",
+        "tourist-destination-images/beach/beach_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "GUJ_N015": {
+      "category": "Hill Station",
+      "images": [
+        "tourist-destination-images/hill_station/hill_station_0.jpg",
+        "tourist-destination-images/hill_station/hill_station_1.jpg",
+        "tourist-destination-images/hill_station/hill_station_2.jpg",
+        "tourist-destination-images/hill_station/hill_station_3.jpg",
+        "tourist-destination-images/hill_station/hill_station_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "GUJ_S015": {
+      "category": "Beach",
+      "images": [
+        "tourist-destination-images/beach/beach_0.jpg",
+        "tourist-destination-images/beach/beach_1.jpg",
+        "tourist-destination-images/beach/beach_2.jpg",
+        "tourist-destination-images/beach/beach_3.jpg",
+        "tourist-destination-images/beach/beach_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "HR_S005": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "HP_S005": {
+      "category": "Hill Station",
+      "images": [
+        "tourist-destination-images/hill_station/hill_station_0.jpg",
+        "tourist-destination-images/hill_station/hill_station_1.jpg",
+        "tourist-destination-images/hill_station/hill_station_2.jpg",
+        "tourist-destination-images/hill_station/hill_station_3.jpg",
+        "tourist-destination-images/hill_station/hill_station_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "JK_S005": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "JH-N005": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "JH-S005": {
+      "category": "National_park",
+      "images": [
+        "tourist-destination-images/national_park/national_park_0.jpg",
+        "tourist-destination-images/national_park/national_park_1.jpg",
+        "tourist-destination-images/national_park/national_park_2.jpg",
+        "tourist-destination-images/national_park/national_park_3.jpg",
+        "tourist-destination-images/national_park/national_park_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "KA-N010": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "KA-N020": {
+      "category": "Hill Station",
+      "images": [
+        "tourist-destination-images/hill_station/hill_station_0.jpg",
+        "tourist-destination-images/hill_station/hill_station_1.jpg",
+        "tourist-destination-images/hill_station/hill_station_2.jpg",
+        "tourist-destination-images/hill_station/hill_station_3.jpg",
+        "tourist-destination-images/hill_station/hill_station_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "KA-S010": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "KA-S020": {
+      "category": "Hill Station",
+      "images": [
+        "tourist-destination-images/hill_station/hill_station_0.jpg",
+        "tourist-destination-images/hill_station/hill_station_1.jpg",
+        "tourist-destination-images/hill_station/hill_station_2.jpg",
+        "tourist-destination-images/hill_station/hill_station_3.jpg",
+        "tourist-destination-images/hill_station/hill_station_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "KL-S015": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "MP-N015": {
+      "category": "Temple",
+      "images": [
+        "tourist-destination-images/temple/temple_0.jpg",
+        "tourist-destination-images/temple/temple_1.jpg",
+        "tourist-destination-images/temple/temple_2.jpg",
+        "tourist-destination-images/temple/temple_3.jpg",
+        "tourist-destination-images/temple/temple_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "MP-S015": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "MH-N015": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "MH-S008": {
+      "category": "garden",
+      "images": [
+        "tourist-destination-images/garden/garden_0.jpg",
+        "tourist-destination-images/garden/garden_1.jpg",
+        "tourist-destination-images/garden/garden_2.jpg",
+        "tourist-destination-images/garden/garden_3.jpg",
+        "tourist-destination-images/garden/garden_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "MH-S015": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "MN-S005": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "ML-S005": {
+      "category": "National_park",
+      "images": [
+        "tourist-destination-images/national_park/national_park_0.jpg",
+        "tourist-destination-images/national_park/national_park_1.jpg",
+        "tourist-destination-images/national_park/national_park_2.jpg",
+        "tourist-destination-images/national_park/national_park_3.jpg",
+        "tourist-destination-images/national_park/national_park_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "MZ-S005": {
+      "category": "Hill Station",
+      "images": [
+        "tourist-destination-images/hill_station/hill_station_0.jpg",
+        "tourist-destination-images/hill_station/hill_station_1.jpg",
+        "tourist-destination-images/hill_station/hill_station_2.jpg",
+        "tourist-destination-images/hill_station/hill_station_3.jpg",
+        "tourist-destination-images/hill_station/hill_station_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "NL-S005": {
+      "category": "Hill Station",
+      "images": [
+        "tourist-destination-images/hill_station/hill_station_0.jpg",
+        "tourist-destination-images/hill_station/hill_station_1.jpg",
+        "tourist-destination-images/hill_station/hill_station_2.jpg",
+        "tourist-destination-images/hill_station/hill_station_3.jpg",
+        "tourist-destination-images/hill_station/hill_station_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "OD-S005": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "PB-S005": {
+      "category": "Beach",
+      "images": [
+        "tourist-destination-images/beach/beach_0.jpg",
+        "tourist-destination-images/beach/beach_1.jpg",
+        "tourist-destination-images/beach/beach_2.jpg",
+        "tourist-destination-images/beach/beach_3.jpg",
+        "tourist-destination-images/beach/beach_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "RJ-S005": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "TN-N010": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "TN-S015": {
+      "category": "Hill Station",
+      "images": [
+        "tourist-destination-images/hill_station/hill_station_0.jpg",
+        "tourist-destination-images/hill_station/hill_station_1.jpg",
+        "tourist-destination-images/hill_station/hill_station_2.jpg",
+        "tourist-destination-images/hill_station/hill_station_3.jpg",
+        "tourist-destination-images/hill_station/hill_station_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "TG-S005": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "TR-S005": {
+      "category": "garden",
+      "images": [
+        "tourist-destination-images/garden/garden_0.jpg",
+        "tourist-destination-images/garden/garden_1.jpg",
+        "tourist-destination-images/garden/garden_2.jpg",
+        "tourist-destination-images/garden/garden_3.jpg",
+        "tourist-destination-images/garden/garden_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "UP-N010": {
+      "category": "Temple",
+      "images": [
+        "tourist-destination-images/temple/temple_0.jpg",
+        "tourist-destination-images/temple/temple_1.jpg",
+        "tourist-destination-images/temple/temple_2.jpg",
+        "tourist-destination-images/temple/temple_3.jpg",
+        "tourist-destination-images/temple/temple_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "UP-S010": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "UK-S005": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "WB-S005": {
+      "category": "National_park",
+      "images": [
+        "tourist-destination-images/national_park/national_park_0.jpg",
+        "tourist-destination-images/national_park/national_park_1.jpg",
+        "tourist-destination-images/national_park/national_park_2.jpg",
+        "tourist-destination-images/national_park/national_park_3.jpg",
+        "tourist-destination-images/national_park/national_park_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "AN-S005": {
+      "category": "Beach",
+      "images": [
+        "tourist-destination-images/beach/beach_0.jpg",
+        "tourist-destination-images/beach/beach_1.jpg",
+        "tourist-destination-images/beach/beach_2.jpg",
+        "tourist-destination-images/beach/beach_3.jpg",
+        "tourist-destination-images/beach/beach_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "CH-005": {
+      "category": "Beach",
+      "images": [
+        "tourist-destination-images/beach/beach_0.jpg",
+        "tourist-destination-images/beach/beach_1.jpg",
+        "tourist-destination-images/beach/beach_2.jpg",
+        "tourist-destination-images/beach/beach_3.jpg",
+        "tourist-destination-images/beach/beach_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "DD-005": {
+      "category": "Beach",
+      "images": [
+        "tourist-destination-images/beach/beach_0.jpg",
+        "tourist-destination-images/beach/beach_1.jpg",
+        "tourist-destination-images/beach/beach_2.jpg",
+        "tourist-destination-images/beach/beach_3.jpg",
+        "tourist-destination-images/beach/beach_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "DL-S005": {
+      "category": "Temple",
+      "images": [
+        "tourist-destination-images/temple/temple_0.jpg",
+        "tourist-destination-images/temple/temple_1.jpg",
+        "tourist-destination-images/temple/temple_2.jpg",
+        "tourist-destination-images/temple/temple_3.jpg",
+        "tourist-destination-images/temple/temple_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "high"
+    },
+    "JK-S005": {
+      "category": "National_park",
+      "images": [
+        "tourist-destination-images/national_park/national_park_0.jpg",
+        "tourist-destination-images/national_park/national_park_1.jpg",
+        "tourist-destination-images/national_park/national_park_2.jpg",
+        "tourist-destination-images/national_park/national_park_3.jpg",
+        "tourist-destination-images/national_park/national_park_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "LD-S005": {
+      "category": "Hill Station",
+      "images": [
+        "tourist-destination-images/hill_station/hill_station_0.jpg",
+        "tourist-destination-images/hill_station/hill_station_1.jpg",
+        "tourist-destination-images/hill_station/hill_station_2.jpg",
+        "tourist-destination-images/hill_station/hill_station_3.jpg",
+        "tourist-destination-images/hill_station/hill_station_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "PY-S005": {
+      "category": "Beach",
+      "images": [
+        "tourist-destination-images/beach/beach_0.jpg",
+        "tourist-destination-images/beach/beach_1.jpg",
+        "tourist-destination-images/beach/beach_2.jpg",
+        "tourist-destination-images/beach/beach_3.jpg",
+        "tourist-destination-images/beach/beach_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_53": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_54": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_55": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_56": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_57": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_58": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_59": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_60": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_61": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_62": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_63": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_64": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_65": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_66": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_67": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_68": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_69": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_70": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_71": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_72": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_73": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_74": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_75": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_76": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_77": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_78": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_79": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_80": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_81": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_82": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_83": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_84": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_85": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_86": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_87": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_88": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_89": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_90": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_91": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_92": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_93": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_94": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_95": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_96": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_97": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_98": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_99": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_100": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_101": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_102": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_103": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_104": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_105": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_106": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_107": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_108": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_109": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_110": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_111": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_112": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_113": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_114": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_115": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_116": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_117": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_118": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_119": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_120": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_121": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_122": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_123": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_124": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_125": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_126": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_127": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_128": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_129": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_130": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_131": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_132": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_133": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_134": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_135": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_136": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_137": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_138": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_139": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_140": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_141": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_142": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_143": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_144": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_145": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_146": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_147": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_148": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_149": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_150": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_151": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_152": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_153": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_154": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_155": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_156": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_157": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_158": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_159": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_160": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_161": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    },
+    "place_162": {
+      "category": "Historical Monuments",
+      "images": [
+        "tourist-destination-images/historical_monuments/historical_monuments_0.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_1.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_2.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_3.jpg",
+        "tourist-destination-images/historical_monuments/historical_monuments_4.jpg"
+      ],
+      "matched": true,
+      "confidence": "medium"
+    }
+  },
+  "generated_at": "C:\\Users\\RAKSHITHA\\Downloads\\OFFBEAT-main\\OFFBEAT-main"
+}
