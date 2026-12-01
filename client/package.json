@@ -1,5 +1,6 @@
 {
-  "name": "client",
+  "name": "offbeat-client",
+  "author": "RAKSHITHA-0203",
   "private": true,
   "version": "0.0.0",
   "type": "module",

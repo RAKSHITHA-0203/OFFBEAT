@@ -1,7 +1,7 @@
 {
-  "name": "airbnb-api",
+  "name": "offbeat-api",
   "version": "1.0.0",
-  "description": "API for airbnb clone app",
+  "description": "Backend API for OFFBEAT, an Indian hidden-destination travel discovery platform",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
@@ -18,8 +18,8 @@
     "api",
     "backend"
   ],
-  "author": "rahul4019",
-  "license": "ISC",
+  "author": "RAKSHITHA-0203",
+  "license": "MIT",
   "dependencies": {
     "adm-zip": "^0.5.16",
     "bcryptjs": "^2.4.3",

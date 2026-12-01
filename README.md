@@ -1,57 +1,89 @@
-# Offbeat Travel India (OTT Website)
+# OFFBEAT — Discover India's Hidden Destinations
 
-A full-stack travel discovery platform focused on hidden gems and smart trip planning across India.
+[![React](https://img.shields.io/badge/React-18-087ea4?logo=react&logoColor=white)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-4-646cff?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Node.js](https://img.shields.io/badge/Node.js-Express-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Python](https://img.shields.io/badge/Python-ML-3776ab?logo=python&logoColor=white)](https://python.org/)
+[![Status](https://img.shields.io/badge/Status-Active-success.svg)](#)
 
-This repository includes:
+**OFFBEAT** is a full-stack travel discovery and trip-planning platform for finding lesser-known destinations across India. It combines curated travel data, destination discovery, AI-assisted recommendations, an interactive chatbot, and travel planning in one responsive web experience.
 
-- `client/` → React + Vite frontend
-- `api/` → Node.js + Express backend
-- `ml/` → Python ML service + utility scripts
-- `dataset/` → curated tourism/offbeat datasets
+## Overview
 
----
+- Discover hidden gems across Indian states and union territories
+- Search and filter destinations by place name, category, or region
+- Explore destination details, attractions, and trip information
+- Receive personalised and similar-place recommendations
+- Ask the travel chatbot for destination and itinerary suggestions
+- Plan trips within a chosen budget
+- Support user authentication, profiles, and booking workflows
 
-## What users can do
+## Key Features
 
-1. Explore destinations with search and filters.
-2. Get AI-assisted recommendations and similar places.
-3. Use the chatbot and planner for travel ideas.
-4. Manage auth/profile and booking flows.
+### Destination Discovery
+Search and browse curated offbeat locations with rich travel data and image collections.
 
----
+### Smart Recommendations
+A Python and KNN-based recommendation service identifies destinations with similar characteristics.
 
-## Tech stack
+### AI Travel Assistant
+An integrated chatbot helps users explore ideas, prepare itineraries, and discover suitable places.
 
-- **Frontend:** React, Vite, Tailwind CSS
-- **Backend:** Node.js, Express
-- **Persistence:** MongoDB + MySQL integrations
-- **ML:** Python-based recommendation endpoints (`ml/tourism_knn_api.py`)
+### Budget Planner
+Plan trips around preferences and estimated budgets through the dedicated planning experience.
 
----
+### Full-Stack Architecture
+A React frontend communicates with an Express API, while MongoDB/MySQL provide persistence and the ML service delivers recommendations.
 
-## Reproducible environment (important for other systems)
+## Technology Stack
 
-For the same behavior after cloning on another machine:
+| Area | Technology |
+|---|---|
+| Frontend | React 18, Vite 4, Tailwind CSS |
+| Backend | Node.js, Express |
+| Databases | MongoDB, MySQL |
+| Machine Learning | Python, KNN-based recommendation pipeline |
+| Media | Cloudinary |
+| Authentication | JWT, sessions, Google OAuth support |
+| Deployment | Netlify, configurable Node/Python hosting |
 
-- **Node.js:** 18+
-- **npm:** 9+
-- **Python:** 3.10+
-- **MySQL:** running and reachable with your `api/.env` values
+## Project Structure
 
-Then:
+```text
+OFFBEAT/
+├── client/                   # React + Vite frontend
+│   ├── src/pages/            # Application pages
+│   ├── src/components/       # Reusable UI components
+│   ├── src/utils/            # API and assistant utilities
+│   └── public/               # Static assets
+├── api/                      # Node.js + Express backend
+│   ├── controllers/          # Request handlers
+│   ├── models/               # MongoDB/MySQL models
+│   ├── routes/               # API routes
+│   └── scripts/              # Data and model utilities
+├── ml/                       # Python recommendation service
+├── dataset/                  # Tourism and hidden-place datasets
+├── docs/                     # Screenshots and project documentation
+├── README.md
+├── ALGORITHMS.md
+├── ML_FEATURES.md
+└── DEPLOYMENT.md
+```
 
-1. Copy env templates:
-	- `api/.env.example` → `api/.env`
-	- `client/.env.example` → `client/.env`
-	- `ml/.env.example` → `ml/.env` (optional)
-2. Install dependencies in both `api/` and `client/`.
-3. Start backend, frontend, and ML service in separate terminals.
+## Requirements
 
----
+- Node.js 18 or newer
+- npm 9 or newer
+- Python 3.10 or newer
+- MongoDB
+- MySQL
+- Cloudinary account for image and media configuration
 
-## Local setup
+## Local Setup
 
-### 1) Backend (`api/.env`)
+### 1. Configure the backend
+
+Create `api/.env`:
 
 ```env
 NODE_ENV=development
@@ -78,7 +110,9 @@ npm install
 npm run dev
 ```
 
-### 2) Frontend (`client/.env`)
+### 2. Configure the frontend
+
+Create `client/.env`:
 
 ```env
 VITE_BASE_URL=http://localhost:8001
@@ -93,124 +127,73 @@ npm install
 npm run dev -- --host
 ```
 
-### 3) ML service (optional but recommended)
+### 3. Start the ML service
 
-Run the Python ML API so planner/recommendation routes can use ML-first responses:
+The ML service is optional for basic exploration but recommended for personalised recommendations.
 
 ```bash
-python ml/tourism_knn_api.py
+cd ml
+python tourism_knn_api.py
 ```
 
----
+If the application data layer is initialised as a separate step, use the provided scripts:
 
-## Useful endpoints
+```bash
+cd api
+npm run seed:places
+```
 
-- `GET /` → API health
-- `GET /tourism/search?q=<query>`
-- `GET /tourism/destination/:name`
-- `POST /chatbot/chat`
-- `POST /chatbot/assistant` (ML-first path via frontend utility)
+## API Overview
 
----
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `GET` | `/` | API health check |
+| `GET` | `/tourism/search?q=<query>` | Search destinations |
+| `GET` | `/tourism/destination/:name` | Retrieve destination details |
+| `POST` | `/chatbot/chat` | Travel chatbot responses |
+| `POST` | `/chatbot/assistant` | ML-first travel assistance |
 
-## Dataset notes
+## Dataset
 
-Key dataset files currently used in the codebase:
+The project includes curated destination information for India:
 
 - `dataset/india_tourism_dataset.json`
 - `dataset/hidden_places_states.json`
 - `dataset/hidden_places_territories.json`
 - `api/data/indian_travel_dataset.json`
 
-For ML training details, see [`ML_FEATURES.md`](ML_FEATURES.md).
-
----
-
-## Repository structure
-
-```text
-OTT website/
-├─ client/
-│  ├─ src/
-│  │  ├─ pages/
-│  │  ├─ components/ui/
-│  │  ├─ utils/
-│  │  ├─ hooks/
-│  │  └─ providers/
-│  ├─ public/
-│  ├─ .env.example
-│  ├─ package.json
-│  └─ vite.config.js
-├─ api/
-│  ├─ config/
-│  ├─ controllers/
-│  ├─ routes/
-│  ├─ models/
-│  ├─ middlewares/
-│  ├─ utils/
-│  ├─ scripts/
-│  ├─ data/
-│  ├─ .env.example
-│  ├─ index.js
-│  └─ package.json
-├─ ml/
-│  ├─ data/
-│  ├─ tourism_knn_api.py
-│  └─ .env.example
-├─ dataset/
-│  ├─ india_tourism_dataset.json
-│  ├─ hidden_places_states.json
-│  └─ hidden_places_territories.json
-├─ docs/
-│  └─ screenshots/
-├─ tourism_ml_pipeline.py
-├─ ALGORITHMS.md
-├─ ML_FEATURES.md
-├─ DEPLOYMENT.md
-├─ DESIGN_SYSTEM.md
-├─ MASTER_PROJECT_REPORT_MARCH_2026.md
-└─ README.md
-```
-
----
-
-## Cross-system startup order (recommended)
-
-1. Start MySQL.
-2. Start API (`api`): `npm run dev`
-3. Start frontend (`client`): `npm run dev -- --host`
-4. Start ML service (`ml`): `python tourism_knn_api.py`
-
-Quick checks:
-
-- API health: `GET http://localhost:8001/`
-- Frontend: `http://localhost:5173`
-- ML service URL matches `VITE_ML_API_URL`
-
----
+For the recommendation pipeline and scoring methodology, see [`ML_FEATURES.md`](ML_FEATURES.md) and [`ALGORITHMS.md`](ALGORITHMS.md).
 
 ## Screenshots
 
-#### 1) Search Bar with Results
+### Search
 ![Search Bar with Results](docs/screenshots/01-search-bar-with-results.png)
 
-#### 2) AI Smart Recommendation
+### Smart Recommendation
 ![AI Smart Recommendation](docs/screenshots/02-ai-smart-recommendation.png)
 
-#### 3) Budget Planner
+### Budget Planner
 ![Budget Planner](docs/screenshots/03-budget-planner.png)
 
-#### 4) Hidden Gems
+### Hidden Gems
 ![Hidden Gems](docs/screenshots/04-hidden-gems.png)
 
-#### 5) Chatbot
+### Chatbot
 ![Chatbot](docs/screenshots/05-chatbot.png)
 
----
-
-## Additional docs
+## Documentation
 
 - Deployment steps: [`DEPLOYMENT.md`](DEPLOYMENT.md)
-- Algorithms and scoring: [`ALGORITHMS.md`](ALGORITHMS.md)
-- ML pipeline notes: [`ML_FEATURES.md`](ML_FEATURES.md)
-- Product + engineering report: [`MASTER_PROJECT_REPORT_MARCH_2026.md`](MASTER_PROJECT_REPORT_MARCH_2026.md)
+- Recommendation algorithms: [`ALGORITHMS.md`](ALGORITHMS.md)
+- Machine learning features: [`ML_FEATURES.md`](ML_FEATURES.md)
+- Design system: [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md)
+- Project report: [`MASTER_PROJECT_REPORT_MARCH_2026.md`](MASTER_PROJECT_REPORT_MARCH_2026.md)
+
+## Author
+
+**Rakshitha**
+GitHub: [@RAKSHITHA-0203](https://github.com/RAKSHITHA-0203)
+
+## Contributing
+
+Contributions, feature suggestions, and bug reports are welcome. Open an issue or submit a pull request.
