@@ -1,6 +1,11 @@
 const fs = require('fs');
 const path = require('path');
 const { readValidatedJsonFile } = require('../utils/datasetValidation');
+const {
+  parseBoolean,
+  parseIntegerQuery,
+  parseOptionalString,
+} = require('../utils/requestValidation');
 
 let manifestCache = null;
 
@@ -227,11 +232,54 @@ exports.getHiddenPlaces = async (req, res) => {
     const states = readJsonIfExists(hiddenStatesPath);
     const territories = readJsonIfExists(hiddenTerritoriesPath);
 
-    const q = String(req.query.q || '').trim().toLowerCase();
-    const region = String(req.query.region || '').trim().toLowerCase();
-    const limit = Math.max(1, Math.min(parseInt(req.query.limit, 10) || 60, 500));
-    const offset = Math.max(0, parseInt(req.query.offset, 10) || 0);
-    const onlyWithImages = String(req.query.onlyWithImages || 'true').toLowerCase() !== 'false';
+    const qResult = parseOptionalString(req.query, 'q', {
+      defaultValue: '',
+      maxLength: 100,
+      name: 'q',
+    });
+    const regionResult = parseOptionalString(req.query, 'region', {
+      defaultValue: '',
+      maxLength: 100,
+      name: 'region',
+    });
+    const limitResult = parseIntegerQuery(req.query.limit, {
+      defaultValue: 60,
+      min: 1,
+      max: 500,
+      name: 'limit',
+    });
+    const offsetResult = parseIntegerQuery(req.query.offset, {
+      defaultValue: 0,
+      min: 0,
+      max: 100000,
+      name: 'offset',
+    });
+    const imagesResult = parseBoolean(req.query.onlyWithImages, {
+      defaultValue: true,
+      name: 'onlyWithImages',
+    });
+
+    const validationErrors = [
+      qResult,
+      regionResult,
+      limitResult,
+      offsetResult,
+      imagesResult,
+    ].filter((item) => !item.valid);
+
+    if (validationErrors.length) {
+      return res.status(400).json({
+        success: false,
+        message: validationErrors[0].error,
+        errors: validationErrors.map((item) => item.error),
+      });
+    }
+
+    const q = String(qResult.value || '').toLowerCase();
+    const region = String(regionResult.value || '').toLowerCase();
+    const limit = limitResult.value;
+    const offset = offsetResult.value;
+    const onlyWithImages = imagesResult.value;
 
     const all = [...states, ...territories];
 
