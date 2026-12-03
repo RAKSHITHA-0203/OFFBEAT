@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node index.js",
     "dev": "nodemon index.js",
+    "test": "node --test test",
     "seed:places": "node scripts/seedPlaces.js",
     "convert:csv": "node scripts/convertCSVtoPlaces.js",
     "seed:converted": "node scripts/seedConverted.js",
