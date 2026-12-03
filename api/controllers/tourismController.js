@@ -2,6 +2,10 @@ const fs = require('fs');
 const path = require('path');
 const { enrichPlacesWithImages, getFeaturedImagesForState } = require('../utils/imageEnricher');
 const { readValidatedJsonFile } = require('../utils/datasetValidation');
+const {
+  parseIntegerQuery,
+  parseNonEmptyString,
+} = require('../utils/requestValidation');
 
 let cachedDestinations = null;
 let cachedManifest = null;
@@ -7075,18 +7079,22 @@ exports.getDestinationsByRegion = async (req, res) => {
 // Search destinations
 exports.searchDestinations = async (req, res) => {
   try {
-    const q = req.query.q || req.query.query;
+    const queryResult = parseNonEmptyString(req.query.q || req.query.query, {
+      maxLength: 100,
+      name: 'Search query',
+    });
 
-    if (!q) {
+    if (!queryResult.valid) {
       return res.status(400).json({
-        message: 'Search query is required',
+        message: queryResult.error === 'Search query must not be empty'
+          ? 'Search query is required'
+          : queryResult.error,
         success: false,
       });
     }
 
     const places = loadTourismData();
-
-    const query = String(q).toLowerCase().trim();
+    const query = queryResult.value.toLowerCase();
     const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const wholeWord = new RegExp(`\\b${escaped}\\b`, 'i');
 
@@ -7140,7 +7148,20 @@ exports.getPrefixSuggestions = async (req, res) => {
   try {
     const rawPrefix = req.query.starts_with || req.query.prefix || req.query.q || '';
     const prefix = String(rawPrefix).trim().toLowerCase();
-    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 20, 1), 100);
+    const limitResult = parseIntegerQuery(req.query.limit, {
+      defaultValue: 20,
+      min: 1,
+      max: 100,
+      name: 'limit',
+    });
+
+    if (!limitResult.valid) {
+      return res.status(400).json({
+        message: limitResult.error,
+        success: false,
+      });
+    }
+    const limit = limitResult.value;
 
     if (!prefix) {
       return res.status(200).json({
@@ -7194,7 +7215,23 @@ exports.getPrefixSuggestions = async (req, res) => {
 // Get personalized destinations
 exports.getPersonalizedDestinations = async (req, res) => {
   try {
-    const { preferences, signals, limit = 10 } = req.body;
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const limitResult = parseIntegerQuery(body.limit, {
+      defaultValue: 10,
+      min: 1,
+      max: 100,
+      name: 'limit',
+    });
+
+    if (!limitResult.valid) {
+      return res.status(400).json({
+        message: limitResult.error,
+        success: false,
+      });
+    }
+
+    const limit = limitResult.value;
+    const { preferences, signals } = body;
     const places = loadTourismData();
 
     // Support both old (preferences) and new (signals) format
@@ -7320,10 +7357,22 @@ exports.getRegions = async (req, res) => {
 exports.getRandomDestinations = async (req, res) => {
   try {
     const places = loadTourismData();
-    const { limit = 5 } = req.query;
+    const limitResult = parseIntegerQuery(req.query.limit, {
+      defaultValue: 5,
+      min: 1,
+      max: 100,
+      name: 'limit',
+    });
 
-    const shuffled = places.sort(() => Math.random() - 0.5);
-    const random = shuffled.slice(0, parseInt(limit));
+    if (!limitResult.valid) {
+      return res.status(400).json({
+        message: limitResult.error,
+        success: false,
+      });
+    }
+
+    const shuffled = [...places].sort(() => Math.random() - 0.5);
+    const random = shuffled.slice(0, limitResult.value);
 
     res.status(200).json({
       success: true,
