@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { enrichPlacesWithImages, getFeaturedImagesForState } = require('../utils/imageEnricher');
+const { readValidatedJsonFile } = require('../utils/datasetValidation');
 
 let cachedDestinations = null;
 let cachedManifest = null;
@@ -6741,16 +6742,20 @@ const loadStateDatasetFiles = () => {
 
     const records = [];
     for (const file of files) {
-      try {
-        const filePath = path.join(datasetDir, file);
-        if (!fs.existsSync(filePath)) continue;
-        const raw = fs.readFileSync(filePath, 'utf-8');
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          records.push(...parsed);
-        }
-      } catch (fileError) {
-        console.warn(`Skipping dataset file ${file}: ${fileError.message}`);
+      const filePath = path.join(datasetDir, file);
+      const result = readValidatedJsonFile(filePath, {
+        requiredFields: ['id', 'name', 'state'],
+        source: file,
+      });
+
+      if (!result.valid) {
+        result.errors.forEach((error) => console.warn(`Skipping ${error}`));
+        continue;
+      }
+
+      result.warnings.forEach((warning) => console.warn(warning));
+      if (result.records.length) {
+        records.push(...result.records);
       }
     }
 
