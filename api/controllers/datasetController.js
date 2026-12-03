@@ -1,18 +1,18 @@
 const fs = require('fs');
 const path = require('path');
+const { readValidatedJsonFile } = require('../utils/datasetValidation');
 
 let manifestCache = null;
 
 const readJsonIfExists = (filePath) => {
   if (!fs.existsSync(filePath)) return [];
-  try {
-    const parsed = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-    if (Array.isArray(parsed)) return parsed;
-    if (Array.isArray(parsed?.places)) return parsed.places;
-    return [];
-  } catch (error) {
-    return [];
-  }
+  const result = readValidatedJsonFile(filePath, {
+    requiredFields: ['id', 'name', 'state'],
+    source: path.basename(filePath),
+  });
+  result.errors.forEach((error) => console.warn(error));
+  result.warnings.forEach((warning) => console.warn(warning));
+  return result.valid ? result.records : [];
 };
 
 const slugify = (value) =>
