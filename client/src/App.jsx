@@ -15,6 +15,8 @@ import ExplorePage from './pages/ExplorePage';
 import DestinationDetailPage from './pages/DestinationDetailPage';
 import AllDestinationsPage from './pages/AllDestinationsPage';
 import DatasetPage from './pages/DatasetPage';
+import FooterInfoPage from './pages/FooterInfoPage';
+import { FOOTER_PAGE_ROUTES } from './data/footerPages';
 import { UserProvider } from './providers/UserProvider';
 import { PlaceProvider } from './providers/PlaceProvider';
 import ErrorBoundary from './components/ui/ErrorBoundary';
@@ -42,6 +44,9 @@ function App() {
               <Route path="/explore" element={<ExplorePage />} />
               <Route path="/destinations" element={<AllDestinationsPage />} />
               <Route path="/dataset" element={<DatasetPage />} />
+              {FOOTER_PAGE_ROUTES.map(({ to }) => (
+                <Route key={to} path={to} element={<FooterInfoPage pagePath={to} />} />
+              ))}
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>
