@@ -2,6 +2,19 @@ const fs = require('fs');
 const path = require('path');
 const { readValidatedJsonFile } = require('./datasetValidation');
 
+const loadFallbackDataset = (filePath) => {
+  const result = readValidatedJsonFile(filePath, {
+    requiredFields: ['id', 'name', 'state'],
+    source: path.basename(filePath),
+  });
+  result.errors.forEach((error) => console.warn(error));
+  result.warnings.forEach((warning) => console.warn(warning));
+  if (!result.valid || result.records.length === 0) {
+    throw new Error(`Fallback dataset "${path.basename(filePath)}" is invalid or empty.`);
+  }
+  return result.records;
+};
+
 class MlModel {
   constructor() {
     this.initialized = false;
@@ -63,12 +76,7 @@ class MlModel {
         throw new Error('No supported dataset found. Expected hidden_places_states/territories files.');
       }
 
-      const fallbackParsed = JSON.parse(fs.readFileSync(fallbackPath, 'utf-8'));
-      this.rawPlaces = Array.isArray(fallbackParsed)
-        ? fallbackParsed
-        : Array.isArray(fallbackParsed?.places)
-        ? fallbackParsed.places
-        : [];
+      this.rawPlaces = loadFallbackDataset(fallbackPath);
     }
 
     if (!this.rawPlaces.length) {
@@ -230,4 +238,5 @@ function getModel() {
 
 module.exports = {
   getModel,
+  loadFallbackDataset,
 };
