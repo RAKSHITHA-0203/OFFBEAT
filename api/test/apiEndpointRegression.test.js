@@ -52,4 +52,30 @@ test('real API routes preserve validation, auth and JSON error response contract
     success: false,
     message: 'Route not found',
   });
+
+  for (const body of [
+    { rating: 'not-a-number' },
+    { rating: 6 },
+    { activities: 'hiking' },
+    { season: [''] },
+    { tourism_type: 'x'.repeat(101) },
+  ]) {
+    const invalidRecommendationResponse = await fetch(`${baseUrl}/recommend`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    assert.equal(invalidRecommendationResponse.status, 400);
+    assert.equal((await invalidRecommendationResponse.json()).success, false);
+  }
+
+  const recommendationResponse = await fetch(`${baseUrl}/recommend`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ rating: 4.5, activities: ['hiking'], season: 'May' }),
+  });
+  assert.equal(recommendationResponse.status, 200);
+  const recommendations = await recommendationResponse.json();
+  assert.equal(recommendations.success, true);
+  assert.equal(recommendations.count, recommendations.recommendations.length);
 });

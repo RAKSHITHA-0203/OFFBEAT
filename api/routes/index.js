@@ -22,6 +22,58 @@ const imagesRouter = require('./images');
 // Configure multer for file uploads
 const upload = multer({ dest: '/tmp' });
 
+const validateRecommendationInput = (body) => {
+  if (body === undefined || body === null) return { valid: true, value: {} };
+  if (typeof body !== 'object' || Array.isArray(body)) {
+    return { valid: false, errors: [{ field: 'body', message: 'Recommendation input must be an object' }] };
+  }
+  if (Object.keys(body).length > 20) {
+    return { valid: false, errors: [{ field: 'body', message: 'Recommendation input has too many fields' }] };
+  }
+
+  const errors = [];
+  const stringFields = ['budget_range', 'tourism_type', 'region_type', 'best_time_of_day'];
+  stringFields.forEach((field) => {
+    if (body[field] === undefined) return;
+    if (typeof body[field] !== 'string' || body[field].length > 100) {
+      errors.push({ field, message: `${field} must be a string of at most 100 characters` });
+    }
+  });
+
+  if (body.rating !== undefined) {
+    const rating = typeof body.rating === 'string' && body.rating.trim() !== ''
+      ? Number(body.rating)
+      : body.rating;
+    if (typeof rating !== 'number' || !Number.isFinite(rating) || rating < 0 || rating > 5) {
+      errors.push({ field: 'rating', message: 'rating must be a number from 0 to 5' });
+    }
+  }
+
+  ['season', 'best_season'].forEach((field) => {
+    if (body[field] === undefined) return;
+    const values = Array.isArray(body[field]) ? body[field] : [body[field]];
+    if (values.length > 12 || values.some((value) =>
+      typeof value !== 'string' || value.trim().length === 0 || value.length > 40,
+    )) {
+      errors.push({ field, message: `${field} must contain at most 12 non-empty strings of at most 40 characters` });
+    }
+  });
+
+  if (body.activities !== undefined &&
+      (!Array.isArray(body.activities) || body.activities.length > 50 ||
+       body.activities.some((activity) =>
+         typeof activity !== 'string' || !activity.trim() || activity.length > 100,
+       ))) {
+    errors.push({ field: 'activities', message: 'activities must contain at most 50 non-empty strings of at most 100 characters' });
+  }
+
+  return {
+    valid: errors.length === 0,
+    errors,
+    value: body,
+  };
+};
+
 // User routes
 router.post('/register', userController.register);
 router.post('/login', userController.login);
@@ -70,8 +122,16 @@ router.post('/recommendations/track', recommendationController.trackInteraction)
 router.get('/ml/health', mlHealthController.getMlHealth);
 router.post('/recommend', (req, res) => {
 	try {
+		const validation = validateRecommendationInput(req.body);
+		if (!validation.valid) {
+			return res.status(400).json({
+				success: false,
+				message: 'Invalid recommendation input',
+				errors: validation.errors,
+			});
+		}
 		const model = getModel();
-		const recommendations = model.getRecommendations(req.body || {}, 5);
+		const recommendations = model.getRecommendations(validation.value, 5);
 
 		return res.status(200).json({
 			success: true,
