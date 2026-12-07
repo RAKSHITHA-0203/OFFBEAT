@@ -3,10 +3,13 @@ const Place = require('../models/Place');
 const Booking = require('../models/Booking');
 const cloudinary = require('cloudinary').v2;
 const bcrypt = require('bcryptjs');
+const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
 const cookieToken = require('../utils/cookieToken');
 const { getCookieTimeDays, getJwtExpirySeconds } = require('../utils/authTokenConfig');
 const CustomError = require('../utils/customError');
+const googleTokenVerifier = require('../services/googleTokenVerifier');
+const { GoogleTokenVerificationError } = googleTokenVerifier;
 const {
   parseEmail,
   parseNonEmptyString,
@@ -52,6 +55,7 @@ const getSafeUser = (user) => {
   if (!user) return null;
   const plain = typeof user.toJSON === 'function' ? user.toJSON() : { ...user };
   delete plain.password;
+  delete plain.googleSubject;
   return plain;
 };
 
@@ -82,7 +86,6 @@ const sendAuthResponse = (user, res) => {
     })
     .json({
       success: true,
-      token,
       user: getSafeUser(user),
     });
 };
@@ -100,6 +103,7 @@ const sanitizeUser = (user) => {
   const plain = typeof user.toJSON === 'function' ? user.toJSON() : { ...user };
 
   delete plain.password;
+  delete plain.googleSubject;
 
   return {
     ...plain,
@@ -250,79 +254,143 @@ exports.login = async (req, res, next) => {
   }
 };
 
-// Google login
-exports.googleLogin = async (req, res, next) => {
+const verifyGoogleRequest = async (req, res) => {
   const body = requestBody(req);
-  const parsedEmail = parseEmail(body.email);
-  const parsedName = body.name === undefined
-    ? { valid: true, value: 'Google User' }
-    : parseNonEmptyString(body.name, { name: 'name', maxLength: 100 });
-  const parsedPicture = body.picture === undefined
-    ? { valid: true, value: undefined }
-    : parsePictureUrl(body.picture);
-  if (!parsedEmail.valid || !parsedName.valid || !parsedPicture.valid) {
-    return res.status(400).json({
-      message: 'Please provide valid Google profile details',
-      errors: [
-        !parsedEmail.valid && { field: 'email', message: parsedEmail.error },
-        !parsedName.valid && { field: 'name', message: parsedName.error },
-        !parsedPicture.valid && { field: 'picture', message: parsedPicture.error },
-      ].filter(Boolean),
+  const idToken = body.idToken;
+  if (typeof idToken !== 'string' || !idToken.trim() || idToken.length > 8192) {
+    res.status(400).json({
+      success: false,
+      message: 'A valid Google ID token is required',
+      code: 'GOOGLE_ID_TOKEN_REQUIRED',
     });
+    return null;
   }
-  const normalizedBody = {
-    name: parsedName.value,
-    email: parsedEmail.value,
-    picture: parsedPicture.value,
-  };
-  if (!isAuthenticationConfigured()) return authenticationUnavailable(res);
+
+  const clientId = process.env.GOOGLE_CLIENT_ID;
+  if (typeof clientId !== 'string' || !clientId.trim()) {
+    res.status(503).json({
+      success: false,
+      message: 'Google authentication is temporarily unavailable',
+      code: 'GOOGLE_AUTH_UNAVAILABLE',
+    });
+    return null;
+  }
+
+  if (!isAuthenticationConfigured()) {
+    authenticationUnavailable(res);
+    return null;
+  }
 
   try {
-    const { name, email: normalizedEmail, picture } = normalizedBody;
+    return await googleTokenVerifier.verifyGoogleIdToken(idToken, clientId);
+  } catch (error) {
+    const isUnverified = error instanceof GoogleTokenVerificationError &&
+      error.code === 'GOOGLE_EMAIL_UNVERIFIED';
+    const isGoogleUnavailable = [
+      'ECONNREFUSED',
+      'ECONNRESET',
+      'ETIMEDOUT',
+      'EAI_AGAIN',
+      'ENOTFOUND',
+    ].includes(error?.code) || Number(error?.response?.status) >= 500;
+    const status = isUnverified ? 403 : isGoogleUnavailable ? 503 : 401;
+    const code = isUnverified
+      ? 'GOOGLE_EMAIL_UNVERIFIED'
+      : isGoogleUnavailable
+        ? 'GOOGLE_AUTH_UNAVAILABLE'
+        : 'GOOGLE_ID_TOKEN_INVALID';
+    res.status(status).json({
+      success: false,
+      message: isUnverified
+        ? 'Google account email must be verified'
+        : isGoogleUnavailable
+          ? 'Google authentication is temporarily unavailable'
+          : 'Google ID token is invalid',
+      code,
+    });
+    return null;
+  }
+};
 
-    let user = await User.findOne({ where: { email: normalizedEmail } });
+// Google login
+exports.googleLogin = async (req, res) => {
+  const identity = await verifyGoogleRequest(req, res);
+  if (!identity) return;
 
-    if (!user) {
-      // Create new user if doesn't exist
-      user = await User.create({
-        name: name || 'Google User',
-        email: normalizedEmail,
-        password: Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15),
-        picture: picture || 'https://res.cloudinary.com/rahul4019/image/upload/w_1000,c_fill,ar_1:1,g_auto,r_max,bo_5px_solid_red,b_rgb:262c35/v1695133265/pngwing.com_zi4cre.png',
+  try {
+    const linkedUser = await User.findOne({
+      where: { googleSubject: identity.subject },
+    });
+    if (linkedUser) return sendAuthResponse(linkedUser, res);
+
+    const existingEmailUser = await User.findOne({
+      where: { email: identity.email },
+    });
+    if (existingEmailUser) {
+      return res.status(409).json({
+        success: false,
+        message: 'Sign in to this account and link Google from your profile',
+        code: 'GOOGLE_ACCOUNT_LINK_REQUIRED',
       });
     }
 
-    sendAuthResponse(user, res);
-  } catch (err) {
-    try {
-      const { name, email: normalizedEmail, picture } = normalizedBody;
+    const user = await User.create({
+      name: identity.name,
+      email: identity.email,
+      googleSubject: identity.subject,
+      password: crypto.randomBytes(32).toString('hex'),
+      ...(identity.picture ? { picture: identity.picture } : {}),
+    });
+    return sendAuthResponse(user, res);
+  } catch (error) {
+    return authenticationUnavailable(res);
+  }
+};
 
-      let demoUser = demoUsers.get(normalizedEmail);
-      if (!demoUser) {
-        demoUser = {
-          id: `demo-${Date.now()}`,
-          name: name || 'Google User',
-          email: normalizedEmail,
-          password: await bcrypt.hash(Math.random().toString(36), 10),
-          picture:
-            picture ||
-            'https://res.cloudinary.com/rahul4019/image/upload/w_1000,c_fill,ar_1:1,g_auto,r_max,bo_5px_solid_red,b_rgb:262c35/v1695133265/pngwing.com_zi4cre.png',
-          preferences: {
-            terms: [],
-            categories: [],
-            regions: [],
-            updatedAt: null,
-          },
-        };
-        demoUsers.set(normalizedEmail, demoUser);
-      }
+exports.linkGoogleAccount = async (req, res) => {
+  const identity = await verifyGoogleRequest(req, res);
+  if (!identity) return;
+  if (!req.user) {
+    return res.status(401).json({
+      success: false,
+      message: 'Sign in before linking a Google account',
+    });
+  }
+  if (identity.email !== String(req.user.email || '').trim().toLowerCase()) {
+    return res.status(403).json({
+      success: false,
+      message: 'The verified Google email must match your account email',
+      code: 'GOOGLE_ACCOUNT_EMAIL_MISMATCH',
+    });
+  }
 
-      return sendAuthResponse(demoUser, res);
-    } catch (fallbackErr) {
-      console.error('Google login error:', err);
-      console.error('Google login fallback error:', fallbackErr);
-      return res.status(500).json({ message: 'Error during google login', error: 'internal_error' });
+  try {
+    const existingIdentity = await User.findOne({
+      where: { googleSubject: identity.subject },
+    });
+    if (existingIdentity && String(existingIdentity.id) !== String(req.user.id)) {
+      return res.status(409).json({
+        success: false,
+        message: 'This Google account is already linked to another account',
+        code: 'GOOGLE_ACCOUNT_ALREADY_LINKED',
+      });
     }
+    if (req.user.googleSubject && req.user.googleSubject !== identity.subject) {
+      return res.status(409).json({
+        success: false,
+        message: 'A different Google account is already linked',
+        code: 'GOOGLE_ACCOUNT_ALREADY_LINKED',
+      });
+    }
+
+    req.user.googleSubject = identity.subject;
+    await req.user.save();
+    return res.status(200).json({
+      success: true,
+      user: getSafeUser(req.user),
+    });
+  } catch (error) {
+    return authenticationUnavailable(res);
   }
 };
 
@@ -390,7 +458,7 @@ exports.updateUserDetails = async (req, res, next) => {
 
     res.status(200).json({
       success: true,
-      user,
+      user: getSafeUser(user),
       message: 'User details updated successfully',
     });
   } catch (err) {

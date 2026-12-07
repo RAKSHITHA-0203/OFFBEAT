@@ -7,6 +7,7 @@ const initialState = {
   register: () => {},
   login: () => {},
   googleLogin: () => {},
+  linkGoogleAccount: () => {},
   logout: () => {},
   loading: true,
 };

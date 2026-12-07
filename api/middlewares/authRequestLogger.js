@@ -2,6 +2,7 @@ const AUTH_PATHS = new Set([
   '/register',
   '/login',
   '/google-login',
+  '/google-link',
   '/logout',
   '/update-user',
 ]);

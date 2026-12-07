@@ -69,7 +69,7 @@ test('login rejects invalid credentials before database access', async () => {
   }
 });
 
-test('Google login validates email and optional profile fields', async () => {
+test('Google login requires an ID token instead of trusting profile fields', async () => {
   const originalFindOne = User.findOne;
   let queries = 0;
   User.findOne = async () => {
@@ -80,6 +80,7 @@ test('Google login validates email and optional profile fields', async () => {
     const invalidEmail = makeResponse();
     await userController.googleLogin({ body: { email: 'invalid' } }, invalidEmail);
     assert.equal(invalidEmail.statusCode, 400);
+    assert.equal(invalidEmail.body.code, 'GOOGLE_ID_TOKEN_REQUIRED');
 
     const invalidPicture = makeResponse();
     await userController.googleLogin({
@@ -161,10 +162,12 @@ test('profile failures use stable public error codes rather than exception detai
 
 test('authentication endpoints refuse to create tokens without JWT configuration', async () => {
   const previousSecret = process.env.JWT_SECRET;
+  const previousGoogleClientId = process.env.GOOGLE_CLIENT_ID;
   const originalFindOne = User.findOne;
   const originalCreate = User.create;
   let databaseCalls = 0;
   delete process.env.JWT_SECRET;
+  process.env.GOOGLE_CLIENT_ID = 'google-client-id';
   User.findOne = async () => {
     databaseCalls += 1;
     return null;
@@ -177,7 +180,7 @@ test('authentication endpoints refuse to create tokens without JWT configuration
     const requests = [
       [userController.register, { name: 'Person', email: 'person@example.com', password: 'pass' }],
       [userController.login, { email: 'person@example.com', password: 'pass' }],
-      [userController.googleLogin, { email: 'person@example.com', name: 'Person' }],
+      [userController.googleLogin, { idToken: 'valid-token' }],
     ];
     for (const [handler, body] of requests) {
       const res = makeResponse();
@@ -191,5 +194,7 @@ test('authentication endpoints refuse to create tokens without JWT configuration
     User.create = originalCreate;
     if (previousSecret === undefined) delete process.env.JWT_SECRET;
     else process.env.JWT_SECRET = previousSecret;
+    if (previousGoogleClientId === undefined) delete process.env.GOOGLE_CLIENT_ID;
+    else process.env.GOOGLE_CLIENT_ID = previousGoogleClientId;
   }
 });

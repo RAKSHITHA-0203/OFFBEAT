@@ -22,6 +22,11 @@ const User = sequelize.define('User', {
       isEmail: true
     }
   },
+  googleSubject: {
+    type: DataTypes.STRING(255),
+    allowNull: true,
+    unique: 'users_google_subject_unique'
+  },
   password: {
     type: DataTypes.STRING,
     allowNull: false

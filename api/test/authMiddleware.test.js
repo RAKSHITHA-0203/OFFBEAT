@@ -64,6 +64,32 @@ test('authentication rejects invalid claims and tokens without querying users', 
   }
 });
 
+test('authentication rejects expired JWTs without querying users', async () => {
+  const previousSecret = process.env.JWT_SECRET;
+  const originalFindByPk = User.findByPk;
+  const secret = 'middleware-test-secret';
+  let queries = 0;
+  process.env.JWT_SECRET = secret;
+  User.findByPk = async () => {
+    queries += 1;
+    return null;
+  };
+  try {
+    const token = jwt.sign(
+      { id: 12, exp: Math.floor(Date.now() / 1000) - 1 },
+      secret,
+    );
+    const res = makeResponse();
+    await isLoggedIn(makeRequest(token), res, () => {});
+    assert.equal(res.statusCode, 401);
+    assert.equal(queries, 0);
+  } finally {
+    User.findByPk = originalFindByPk;
+    if (previousSecret === undefined) delete process.env.JWT_SECRET;
+    else process.env.JWT_SECRET = previousSecret;
+  }
+});
+
 test('authentication passes database failures to the API error handler', async () => {
   const previousSecret = process.env.JWT_SECRET;
   const originalFindByPk = User.findByPk;

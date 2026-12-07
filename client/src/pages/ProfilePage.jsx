@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import { GoogleLogin } from '@react-oauth/google';
 import {
   BadgeCheck,
   Clock3,
@@ -43,11 +44,12 @@ const parseCityFromPlace = (booking) => {
 const ProfilePage = () => {
   const auth = useAuth();
   const navigate = useNavigate();
-  const { user, logout } = auth;
+  const { user, logout, linkGoogleAccount } = auth;
 
   const [redirect, setRedirect] = useState(null);
   const [activeTab, setActiveTab] = useState('Listings');
   const [loading, setLoading] = useState(false);
+  const [linkingGoogle, setLinkingGoogle] = useState(false);
 
   const [profile, setProfile] = useState(null);
   const [metrics, setMetrics] = useState({
@@ -102,6 +104,17 @@ const ProfilePage = () => {
       return;
     }
     toast.error(response.message);
+  };
+
+  const handleGoogleLink = async (credential) => {
+    setLinkingGoogle(true);
+    const response = await linkGoogleAccount(credential);
+    if (response.success) {
+      toast.success(response.message);
+    } else {
+      toast.error(response.message);
+    }
+    setLinkingGoogle(false);
   };
 
   const memberSince = useMemo(() => {
@@ -301,6 +314,17 @@ const ProfilePage = () => {
                   Logout
                 </Button>
               </div>
+              {import.meta.env.VITE_GOOGLE_CLIENT_ID && (
+                <div className={linkingGoogle ? 'pointer-events-none opacity-60' : ''}>
+                  <GoogleLogin
+                    text="continue_with"
+                    onSuccess={(response) => response.credential
+                      ? handleGoogleLink(response.credential)
+                      : toast.error('Google sign-in did not return a credential')}
+                    onError={() => toast.error('Google sign-in failed')}
+                  />
+                </div>
+              )}
             </div>
           </div>
         </section>

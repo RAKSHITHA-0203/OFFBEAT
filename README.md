@@ -96,6 +96,7 @@ MYSQL_DATABASE=myownspace
 JWT_SECRET=replace_with_secure_value
 SESSION_SECRET=replace_with_secure_value
 COOKIE_TIME=7
+GOOGLE_CLIENT_ID=your-google-oauth-client-id.apps.googleusercontent.com
 CLIENT_URL=http://localhost:5173,http://127.0.0.1:5173
 CLOUDINARY_NAME=your_cloudinary_name
 CLOUDINARY_API_KEY=your_cloudinary_api_key
@@ -117,6 +118,7 @@ Create `client/.env`:
 ```env
 VITE_BASE_URL=http://localhost:8001
 VITE_ML_API_URL=http://localhost:5001
+VITE_GOOGLE_CLIENT_ID=your-google-oauth-client-id.apps.googleusercontent.com
 ```
 
 Start frontend:
@@ -126,6 +128,14 @@ cd client
 npm install
 npm run dev -- --host
 ```
+
+Use the same Google OAuth web client ID for `GOOGLE_CLIENT_ID` in the API and
+`VITE_GOOGLE_CLIENT_ID` in the client. Configure the OAuth client with the
+frontend's authorized JavaScript origins. Before deploying the API update to an
+existing MySQL database, apply `api/migrations/add-google-subject.sql`. Existing
+password accounts are not automatically linked by matching email; sign in with
+the password account and use the Google sign-in control on its profile to link
+the matching verified Google identity.
 
 ### 3. Start the ML service
 

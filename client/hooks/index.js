@@ -1,10 +1,8 @@
 import { useState, useEffect, useContext, useRef } from 'react';
-import jwt_decode from 'jwt-decode';
 
 import { UserContext } from '@/providers/UserProvider';
 import { PlaceContext } from '@/providers/PlaceProvider';
 
-import { getItemFromLocalStorage, setItemsInLocalStorage, removeItemFromLocalStorage } from '@/utils';
 import axiosInstance from '@/utils/axios';
 
 // USER
@@ -17,11 +15,20 @@ export const useProvideAuth = () => {
     const [loading, setLoading] = useState(true)
 
     useEffect(() => {
-        const storedUser = getItemFromLocalStorage('user');
-        if (storedUser) {
-            setUser(JSON.parse(storedUser));
-        }
-        setLoading(false)
+        const checkAuth = async () => {
+            try {
+                localStorage.removeItem('token');
+                const { data } = await axiosInstance.get('/users/me');
+                setUser(data.user);
+                localStorage.setItem('user', JSON.stringify(data.user));
+            } catch (error) {
+                setUser(null);
+                localStorage.removeItem('user');
+            } finally {
+                setLoading(false);
+            }
+        };
+        checkAuth();
     }, [])
 
     const register = async (formData) => {
@@ -33,11 +40,9 @@ export const useProvideAuth = () => {
                 email,
                 password,
             });
-            if (data.user && data.token) {
+            if (data.user) {
                 setUser(data.user)
-                // save user and token in local storage
-                setItemsInLocalStorage('user', data.user)
-                setItemsInLocalStorage('token', data.token)
+                localStorage.setItem('user', JSON.stringify(data.user))
             }
             return { success: true, message: 'Registration successful' }
         } catch (error) {
@@ -55,11 +60,9 @@ export const useProvideAuth = () => {
                 email,
                 password,
             });
-            if (data.user && data.token) {
+            if (data.user) {
                 setUser(data.user)
-                // save user and token in local storage
-                setItemsInLocalStorage('user', data.user)
-                setItemsInLocalStorage('token', data.token)
+                localStorage.setItem('user', JSON.stringify(data.user))
             }
             return { success: true, message: 'Login successful' }
         } catch (error) {
@@ -70,21 +73,40 @@ export const useProvideAuth = () => {
     }
 
     const googleLogin = async (credential) => {
-        const decoded = jwt_decode(credential);
         try {
             const { data } = await axiosInstance.post('/google-login', {
-                name: `${decoded.given_name} ${decoded.family_name}`,
-                email: decoded.email,
+                idToken: credential,
             });
-            if (data.user && data.token) {
+            if (data.user) {
                 setUser(data.user)
-                // save user and token in local storage
-                setItemsInLocalStorage('user', data.user)
-                setItemsInLocalStorage('token', data.token)
+                localStorage.setItem('user', JSON.stringify(data.user))
             }
             return { success: true, message: 'Login successfull' }
         } catch (error) {
-            return { success: false, message: error.message }
+            return {
+                success: false,
+                message: error.response?.data?.message || error.message,
+                code: error.response?.data?.code,
+            }
+        }
+    }
+
+    const linkGoogleAccount = async (credential) => {
+        try {
+            const { data } = await axiosInstance.post('/google-link', {
+                idToken: credential,
+            });
+            if (data.user) {
+                setUser(data.user);
+                localStorage.setItem('user', JSON.stringify(data.user));
+            }
+            return { success: true, message: 'Google account linked successfully' };
+        } catch (error) {
+            return {
+                success: false,
+                message: error.response?.data?.message || error.message,
+                code: error.response?.data?.code,
+            };
         }
     }
 
@@ -94,9 +116,8 @@ export const useProvideAuth = () => {
             if (data.success) {
                 setUser(null);
 
-                // Clear user data and token from localStorage when logging out
-                removeItemFromLocalStorage('user');
-                removeItemFromLocalStorage('token');
+                localStorage.removeItem('user');
+                localStorage.removeItem('token');
             }
             return { success: true, message: 'Logout successfull' }
         } catch (error) {
@@ -120,7 +141,7 @@ export const useProvideAuth = () => {
 
     const updateUser = async (userDetails) => {
         const { name, password, picture } = userDetails;
-        const email = JSON.parse(getItemFromLocalStorage('user')).email
+        const email = user?.email
         try {
             const { data } = await axiosInstance.put('/update-user', {
                 name, password, email, picture
@@ -138,6 +159,7 @@ export const useProvideAuth = () => {
         register,
         login,
         googleLogin,
+        linkGoogleAccount,
         logout,
         loading,
         uploadPicture,
