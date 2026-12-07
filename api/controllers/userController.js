@@ -6,10 +6,36 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const cookieToken = require('../utils/cookieToken');
 const CustomError = require('../utils/customError');
+const {
+  parseEmail,
+  parseNonEmptyString,
+} = require('../utils/requestValidation');
 
 const demoUsers = new Map();
 
-const normalizeEmail = (email = '') => String(email).trim().toLowerCase();
+const parsePassword = (value) => {
+  if (typeof value !== 'string' || value.length === 0 || value.length > 128) {
+    return { valid: false, error: 'password must be a non-empty string of at most 128 characters' };
+  }
+  return { valid: true, value };
+};
+
+const parsePictureUrl = (value) => {
+  const parsed = parseNonEmptyString(value, { name: 'picture', maxLength: 2048 });
+  if (!parsed.valid) return parsed;
+  try {
+    const url = new URL(parsed.value);
+    if (!['http:', 'https:'].includes(url.protocol)) throw new Error('Unsupported protocol');
+    return { valid: true, value: parsed.value };
+  } catch (error) {
+    return { valid: false, error: 'picture must be a valid HTTP or HTTPS URL' };
+  }
+};
+
+const requestBody = (req) =>
+  req.body && typeof req.body === 'object' && !Array.isArray(req.body)
+    ? req.body
+    : {};
 
 const getSafeUser = (user) => {
   if (!user) return null;
@@ -75,13 +101,29 @@ const parseSavedPlaces = (user) => {
 
 // Register user
 exports.register = async (req, res, next) => {
-  try {
-    const { name, email, password } = req.body;
-    const normalizedEmail = normalizeEmail(email);
+  const body = requestBody(req);
+  const parsedName = parseNonEmptyString(body.name, { name: 'name', maxLength: 100 });
+  const parsedEmail = parseEmail(body.email);
+  const parsedPassword = parsePassword(body.password);
+  if (!parsedName.valid || !parsedEmail.valid || !parsedPassword.valid) {
+    return res.status(400).json({
+      message: 'Please provide valid name, email and password',
+      errors: [
+        !parsedName.valid && { field: 'name', message: parsedName.error },
+        !parsedEmail.valid && { field: 'email', message: parsedEmail.error },
+        !parsedPassword.valid && { field: 'password', message: parsedPassword.error },
+      ].filter(Boolean),
+    });
+  }
+  const normalizedBody = {
+    name: parsedName.value,
+    email: parsedEmail.value,
+    password: parsedPassword.value,
+  };
 
-    if (!name || !normalizedEmail || !password) {
-      return res.status(400).json({ message: 'Please provide all required fields' });
-    }
+  try {
+    const { name, password } = normalizedBody;
+    const normalizedEmail = normalizedBody.email;
 
     // Check if user already exists
     const existingUser = await User.findOne({ where: { email: normalizedEmail } });
@@ -98,12 +140,7 @@ exports.register = async (req, res, next) => {
     sendAuthResponse(user, res);
   } catch (err) {
     try {
-      const { name, email, password } = req.body;
-      const normalizedEmail = normalizeEmail(email);
-
-      if (!name || !normalizedEmail || !password) {
-        return res.status(400).json({ message: 'Please provide all required fields' });
-      }
+      const { name, email: normalizedEmail, password } = normalizedBody;
 
       if (demoUsers.has(normalizedEmail)) {
         return res.status(400).json({ message: 'User already exists with this email' });
@@ -137,13 +174,25 @@ exports.register = async (req, res, next) => {
 
 // Login user
 exports.login = async (req, res, next) => {
-  try {
-    const { email, password } = req.body;
-    const normalizedEmail = normalizeEmail(email);
+  const body = requestBody(req);
+  const parsedEmail = parseEmail(body.email);
+  const parsedPassword = parsePassword(body.password);
+  if (!parsedEmail.valid || !parsedPassword.valid) {
+    return res.status(400).json({
+      message: 'Please provide a valid email and password',
+      errors: [
+        !parsedEmail.valid && { field: 'email', message: parsedEmail.error },
+        !parsedPassword.valid && { field: 'password', message: parsedPassword.error },
+      ].filter(Boolean),
+    });
+  }
+  const normalizedBody = {
+    email: parsedEmail.value,
+    password: parsedPassword.value,
+  };
 
-    if (!normalizedEmail || !password) {
-      return res.status(400).json({ message: 'Please provide email and password' });
-    }
+  try {
+    const { email: normalizedEmail, password } = normalizedBody;
 
     const user = await User.findOne({ where: { email: normalizedEmail } });
     if (!user) {
@@ -158,12 +207,7 @@ exports.login = async (req, res, next) => {
     sendAuthResponse(user, res);
   } catch (err) {
     try {
-      const { email, password } = req.body;
-      const normalizedEmail = normalizeEmail(email);
-
-      if (!normalizedEmail || !password) {
-        return res.status(400).json({ message: 'Please provide email and password' });
-      }
+      const { email: normalizedEmail, password } = normalizedBody;
 
       const demoUser = demoUsers.get(normalizedEmail);
       if (!demoUser) {
@@ -189,13 +233,32 @@ exports.login = async (req, res, next) => {
 
 // Google login
 exports.googleLogin = async (req, res, next) => {
-  try {
-    const { name, email, picture } = req.body;
-    const normalizedEmail = normalizeEmail(email);
+  const body = requestBody(req);
+  const parsedEmail = parseEmail(body.email);
+  const parsedName = body.name === undefined
+    ? { valid: true, value: 'Google User' }
+    : parseNonEmptyString(body.name, { name: 'name', maxLength: 100 });
+  const parsedPicture = body.picture === undefined
+    ? { valid: true, value: undefined }
+    : parsePictureUrl(body.picture);
+  if (!parsedEmail.valid || !parsedName.valid || !parsedPicture.valid) {
+    return res.status(400).json({
+      message: 'Please provide valid Google profile details',
+      errors: [
+        !parsedEmail.valid && { field: 'email', message: parsedEmail.error },
+        !parsedName.valid && { field: 'name', message: parsedName.error },
+        !parsedPicture.valid && { field: 'picture', message: parsedPicture.error },
+      ].filter(Boolean),
+    });
+  }
+  const normalizedBody = {
+    name: parsedName.value,
+    email: parsedEmail.value,
+    picture: parsedPicture.value,
+  };
 
-    if (!normalizedEmail) {
-      return res.status(400).json({ message: 'Email is required' });
-    }
+  try {
+    const { name, email: normalizedEmail, picture } = normalizedBody;
 
     let user = await User.findOne({ where: { email: normalizedEmail } });
 
@@ -212,12 +275,7 @@ exports.googleLogin = async (req, res, next) => {
     sendAuthResponse(user, res);
   } catch (err) {
     try {
-      const { name, email, picture } = req.body;
-      const normalizedEmail = normalizeEmail(email);
-
-      if (!normalizedEmail) {
-        return res.status(400).json({ message: 'Email is required' });
-      }
+      const { name, email: normalizedEmail, picture } = normalizedBody;
 
       let demoUser = demoUsers.get(normalizedEmail);
       if (!demoUser) {
@@ -251,18 +309,17 @@ exports.googleLogin = async (req, res, next) => {
 // Upload user picture
 exports.uploadPicture = async (req, res, next) => {
   try {
-    const { url } = req.body;
-
-    if (!url) {
-      return res.status(400).json({ message: 'Image URL is required' });
+    const parsedUrl = parsePictureUrl(requestBody(req).url);
+    if (!parsedUrl.valid) {
+      return res.status(400).json({ message: parsedUrl.error });
     }
 
     res.status(200).json({
-      url,
+      url: parsedUrl.value,
       message: 'Picture uploaded successfully',
     });
   } catch (err) {
-    console.log(err);
+    console.error('Picture URL validation failed:', err);
     res.status(500).json({ message: 'Error uploading picture', error: err.message });
   }
 };
@@ -271,10 +328,29 @@ exports.uploadPicture = async (req, res, next) => {
 exports.updateUserDetails = async (req, res, next) => {
   try {
     const userData = req.user;
-    const { name, picture } = req.body;
+    const body = requestBody(req);
+    const hasName = body.name !== undefined;
+    const hasPicture = body.picture !== undefined;
 
     if (!userData) {
       return res.status(401).json({ message: 'You are not authorized to access this page!' });
+    }
+    if (!hasName && !hasPicture) {
+      return res.status(400).json({ message: 'At least one profile field must be provided' });
+    }
+
+    const parsedName = hasName
+      ? parseNonEmptyString(body.name, { name: 'name', maxLength: 100 })
+      : { valid: true };
+    const parsedPicture = hasPicture ? parsePictureUrl(body.picture) : { valid: true };
+    if (!parsedName.valid || !parsedPicture.valid) {
+      return res.status(400).json({
+        message: 'Invalid profile data',
+        errors: [
+          !parsedName.valid && { field: 'name', message: parsedName.error },
+          !parsedPicture.valid && { field: 'picture', message: parsedPicture.error },
+        ].filter(Boolean),
+      });
     }
 
     const user = await User.findByPk(userData.id);
@@ -282,12 +358,12 @@ exports.updateUserDetails = async (req, res, next) => {
       return res.status(404).json({ message: 'User not found' });
     }
 
-    if (name) {
-      user.name = name;
+    if (hasName) {
+      user.name = parsedName.value;
     }
 
-    if (picture) {
-      user.picture = picture;
+    if (hasPicture) {
+      user.picture = parsedPicture.value;
     }
 
     await user.save();
@@ -298,7 +374,7 @@ exports.updateUserDetails = async (req, res, next) => {
       message: 'User details updated successfully',
     });
   } catch (err) {
-    console.log(err);
+    console.error('User profile update failed:', err);
     res.status(500).json({ message: 'Error updating user details', error: err.message });
   }
 };
