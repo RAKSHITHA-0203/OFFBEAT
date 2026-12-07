@@ -150,7 +150,7 @@ router.post('/recommend', (req, res) => {
 		return res.status(500).json({
 			success: false,
 			message: 'Failed to generate recommendations',
-			error: error.message,
+			error: 'internal_error',
 		});
 	}
 });

@@ -7813,9 +7813,10 @@ exports.seedPlaces = async (req, res) => {
       count: created.length,
     });
   } catch (err) {
+    console.error('Place seeding failed:', err);
     res.status(500).json({
       message: 'Internal server error while seeding',
-      error: err,
+      error: 'internal_error',
     });
   }
 };

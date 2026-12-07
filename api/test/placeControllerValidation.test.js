@@ -6,6 +6,7 @@ const {
   addPlace,
   updatePlace,
   singlePlace,
+  seedPlaces,
 } = require('../controllers/placeController');
 
 const makeResponse = () => ({
@@ -150,5 +151,28 @@ test('single-place endpoint distinguishes malformed IDs from missing records', a
     });
   } finally {
     Place.findById = originalFindById;
+  }
+});
+
+test('place seeding returns a stable error code on database failures', async () => {
+  const originalCountDocuments = Place.countDocuments;
+  const originalConsoleError = console.error;
+  Place.countDocuments = async () => {
+    throw new Error('private database connection detail');
+  };
+  console.error = () => {};
+  try {
+    await withMongoReady(async () => {
+      const res = makeResponse();
+      await seedPlaces({}, res);
+      assert.equal(res.statusCode, 500);
+      assert.deepEqual(res.body, {
+        message: 'Internal server error while seeding',
+        error: 'internal_error',
+      });
+    });
+  } finally {
+    Place.countDocuments = originalCountDocuments;
+    console.error = originalConsoleError;
   }
 });
