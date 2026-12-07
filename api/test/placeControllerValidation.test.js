@@ -2,7 +2,11 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const mongoose = require('mongoose');
 const Place = require('../models/Place');
-const { addPlace, updatePlace } = require('../controllers/placeController');
+const {
+  addPlace,
+  updatePlace,
+  singlePlace,
+} = require('../controllers/placeController');
 
 const makeResponse = () => ({
   statusCode: 200,
@@ -121,6 +125,28 @@ test('place updates validate IDs, report missing records and enforce ownership',
         body: { id: '507f1f77bcf86cd799439011', title: 'Updated' },
       }, forbiddenRes);
       assert.equal(forbiddenRes.statusCode, 403);
+    });
+
+  } finally {
+    Place.findById = originalFindById;
+  }
+});
+
+test('single-place endpoint distinguishes malformed IDs from missing records', async () => {
+  const originalFindById = Place.findById;
+  try {
+    await withMongoReady(async () => {
+      const invalidRes = makeResponse();
+      await singlePlace({ params: { id: 'invalid' } }, invalidRes);
+      assert.equal(invalidRes.statusCode, 400);
+
+      Place.findById = async () => null;
+      const missingRes = makeResponse();
+      await singlePlace({
+        params: { id: '507f1f77bcf86cd799439011' },
+      }, missingRes);
+      assert.equal(missingRes.statusCode, 404);
+      assert.deepEqual(missingRes.body, { message: 'Place not found' });
     });
   } finally {
     Place.findById = originalFindById;
