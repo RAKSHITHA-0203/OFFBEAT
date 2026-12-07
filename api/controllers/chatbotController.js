@@ -43,10 +43,34 @@ const calculateSimilarity = (tokens1, tokens2) => {
 };
 
 // In-memory chatbot knowledge base
+const MAX_ACTIVE_CONTEXTS = 1000;
+const CONTEXT_TTL_MS = 30 * 60 * 1000;
 const chatbotData = {
   intents: [],
   trained: false,
   contextMemory: new Map() // Store conversation context per session
+};
+
+const getSessionContext = (sessionId) => {
+  const context = chatbotData.contextMemory.get(sessionId);
+  if (!context) return undefined;
+  if (!Number.isFinite(context.timestamp) ||
+      Date.now() - context.timestamp > CONTEXT_TTL_MS) {
+    chatbotData.contextMemory.delete(sessionId);
+    return undefined;
+  }
+  chatbotData.contextMemory.delete(sessionId);
+  chatbotData.contextMemory.set(sessionId, context);
+  return context;
+};
+
+const setSessionContext = (sessionId, context) => {
+  chatbotData.contextMemory.delete(sessionId);
+  chatbotData.contextMemory.set(sessionId, context);
+  while (chatbotData.contextMemory.size > MAX_ACTIVE_CONTEXTS) {
+    const oldestSessionId = chatbotData.contextMemory.keys().next().value;
+    chatbotData.contextMemory.delete(oldestSessionId);
+  }
 };
 
 // Load chatbot dataset from JSON or CSV
@@ -208,7 +232,7 @@ const findBestIntent = (userMessage, sessionId = 'default') => {
     let score = calculateSimilarity(userTokens, intent.tokens);
     
     // Boost score if category matches recent context
-    const context = chatbotData.contextMemory.get(sessionId);
+    const context = getSessionContext(sessionId);
     if (context && context.lastCategory === intent.category) {
       score *= 1.2;
     }
@@ -663,7 +687,7 @@ exports.chat = (req, res) => {
     // Destination-context follow up (e.g., "budget?", "best time?", "3 days")
     const contextFollowup = handleContextualFollowup(
       message,
-      chatbotData.contextMemory.get(sessionId)
+      getSessionContext(sessionId)
     );
 
     if (contextFollowup) {
@@ -686,8 +710,8 @@ exports.chat = (req, res) => {
       const itinerary = generateRuleBasedItinerary({ days, budget, region, category });
       if (itinerary?.plan?.length) {
         const firstName = itinerary.plan[0]?.title || itinerary.plan[0]?.Destination_Name || null;
-        chatbotData.contextMemory.set(sessionId, {
-          ...(chatbotData.contextMemory.get(sessionId) || {}),
+        setSessionContext(sessionId, {
+          ...(getSessionContext(sessionId) || {}),
           lastCategory: 'itinerary',
           lastMessage: message,
           lastDestination: firstName,
@@ -711,11 +735,11 @@ exports.chat = (req, res) => {
     // Check for tourism-related queries first
     const tourismResponse = handleTourismQuery(message, personalization);
     if (tourismResponse && tourismResponse.isTourism) {
-      chatbotData.contextMemory.set(sessionId, {
-        ...(chatbotData.contextMemory.get(sessionId) || {}),
+      setSessionContext(sessionId, {
+        ...(getSessionContext(sessionId) || {}),
         lastCategory: 'tourism',
         lastMessage: message,
-        lastDestination: tourismResponse.detectedDestination || chatbotData.contextMemory.get(sessionId)?.lastDestination || null,
+        lastDestination: tourismResponse.detectedDestination || getSessionContext(sessionId)?.lastDestination || null,
         timestamp: Date.now(),
       });
 
@@ -738,11 +762,11 @@ exports.chat = (req, res) => {
       const inferredDestination = detectDestinationFromMessage(message, intent);
       
       // Update context
-      chatbotData.contextMemory.set(sessionId, {
-        ...(chatbotData.contextMemory.get(sessionId) || {}),
+      setSessionContext(sessionId, {
+        ...(getSessionContext(sessionId) || {}),
         lastCategory: intent.category,
         lastMessage: message,
-        lastDestination: inferredDestination || chatbotData.contextMemory.get(sessionId)?.lastDestination || null,
+        lastDestination: inferredDestination || getSessionContext(sessionId)?.lastDestination || null,
         timestamp: Date.now()
       });
 
