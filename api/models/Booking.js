@@ -19,6 +19,15 @@ const bookingSchema = new mongoose.Schema({
     type: Date,
     required: true,
   },
+  numOfGuests: {
+    type: Number,
+    required: true,
+    min: 1,
+    validate: {
+      validator: Number.isInteger,
+      message: "numOfGuests must be an integer",
+    },
+  },
   name: {
     type: String,
     required: true,
