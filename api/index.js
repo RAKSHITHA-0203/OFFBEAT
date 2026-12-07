@@ -142,6 +142,10 @@ app.use("/", require("./routes"));
 app.use("/api", require("./routes"));
 app.use("/api/dataset", require("./routes/dataset"));
 
+const { notFoundHandler, apiErrorHandler } = require('./middlewares/apiErrors');
+app.use(notFoundHandler);
+app.use(apiErrorHandler);
+
 const PORT = process.env.PORT || 8001; // Changed from 8000 to 8001
 
 app.listen(PORT, () => {
