@@ -14,12 +14,12 @@ const cookieToken = (user, res) => {
         sameSite: isProduction ? 'none' : 'lax'
     };
 
-
-    user.password = undefined;
+    const safeUser = typeof user.toJSON === 'function' ? user.toJSON() : { ...user };
+    delete safeUser.password;
+    delete safeUser.googleSubject;
     res.status(200).cookie("token", token, options).json({
         success: true,
-        token,
-        user
+        user: safeUser
     });
 };
 

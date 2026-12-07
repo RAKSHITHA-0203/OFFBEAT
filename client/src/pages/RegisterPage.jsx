@@ -150,6 +150,17 @@ const RegisterPage = () => {
             </button>
           </form>
 
+          {import.meta.env.VITE_GOOGLE_CLIENT_ID && (
+            <div className="mt-6 flex justify-center">
+              <GoogleLogin
+                onSuccess={(response) => response.credential
+                  ? handleGoogleLogin(response.credential)
+                  : toast.error('Google sign-in did not return a credential')}
+                onError={() => toast.error('Google sign-in failed')}
+              />
+            </div>
+          )}
+
           {/* Footer Links */}
           <p className="text-center text-white/60 text-sm font-light">
             Already registered?{' '}

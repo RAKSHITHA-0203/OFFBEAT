@@ -86,6 +86,7 @@ const validateRecommendationInput = (body) => {
 router.post('/register', userController.register);
 router.post('/login', userController.login);
 router.post('/google-login', userController.googleLogin);
+router.post('/google-link', isLoggedIn, userController.linkGoogleAccount);
 router.post('/upload-picture', userController.uploadPicture);
 router.put('/update-user', isLoggedIn, userController.updateUserDetails);
 router.get('/logout', userController.logout);

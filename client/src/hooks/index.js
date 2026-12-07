@@ -10,19 +10,15 @@ export const useProvideAuth = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Check if user is already logged in
     const checkAuth = async () => {
       try {
-        const token = localStorage.getItem('token');
-        if (token) {
-          // You could verify token with backend here if needed
-          const userData = localStorage.getItem('user');
-          if (userData) {
-            setUser(JSON.parse(userData));
-          }
-        }
+        localStorage.removeItem('token');
+        const response = await axios.get('/users/me');
+        setUser(response.data.user);
+        localStorage.setItem('user', JSON.stringify(response.data.user));
       } catch (error) {
-        console.error('Auth check error:', error);
+        setUser(null);
+        localStorage.removeItem('user');
       } finally {
         setLoading(false);
       }
@@ -34,10 +30,9 @@ export const useProvideAuth = () => {
   const register = async (data) => {
     try {
       const response = await axios.post('/register', data);
-      if (response.data.success || response.data.user) {
+      if (response.data.user) {
         const userData = response.data.user;
         setUser(userData);
-        localStorage.setItem('token', response.data.token);
         localStorage.setItem('user', JSON.stringify(userData));
         return { success: true, message: 'Registration successful', user: userData };
       }
@@ -51,10 +46,9 @@ export const useProvideAuth = () => {
   const login = async (data) => {
     try {
       const response = await axios.post('/login', data);
-      if (response.data.success || response.data.user) {
+      if (response.data.user) {
         const userData = response.data.user;
         setUser(userData);
-        localStorage.setItem('token', response.data.token);
         localStorage.setItem('user', JSON.stringify(userData));
         return { success: true, message: 'Login successful', user: userData };
       }
@@ -67,18 +61,13 @@ export const useProvideAuth = () => {
 
   const googleLogin = async (credential) => {
     try {
-      // Decode the JWT token from Google
-      const decoded = JSON.parse(atob(credential.split('.')[1]));
       const response = await axios.post('/google-login', {
-        name: decoded.name,
-        email: decoded.email,
-        picture: decoded.picture,
+        idToken: credential,
       });
 
-      if (response.data.success || response.data.user) {
+      if (response.data.user) {
         const userData = response.data.user;
         setUser(userData);
-        localStorage.setItem('token', response.data.token);
         localStorage.setItem('user', JSON.stringify(userData));
         return { success: true, message: 'Google login successful', user: userData };
       }
@@ -86,6 +75,21 @@ export const useProvideAuth = () => {
     } catch (error) {
       const message = error.response?.data?.message || error.message || 'Google login failed';
       return { success: false, message };
+    }
+  };
+
+  const linkGoogleAccount = async (credential) => {
+    try {
+      const response = await axios.post('/google-link', { idToken: credential });
+      if (response.data.user) {
+        setUser(response.data.user);
+        localStorage.setItem('user', JSON.stringify(response.data.user));
+        return { success: true, message: 'Google account linked successfully', user: response.data.user };
+      }
+      return { success: false, message: response.data.message || 'Google account linking failed' };
+    } catch (error) {
+      const message = error.response?.data?.message || error.message || 'Google account linking failed';
+      return { success: false, message, code: error.response?.data?.code };
     }
   };
 
@@ -123,6 +127,7 @@ export const useProvideAuth = () => {
     register,
     login,
     googleLogin,
+    linkGoogleAccount,
     logout,
     updateUserDetails,
   };

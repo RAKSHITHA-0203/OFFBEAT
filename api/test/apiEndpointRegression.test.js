@@ -7,6 +7,7 @@ test('real API routes preserve validation, auth and JSON error response contract
   const app = express();
   app.use(express.json());
   app.use('/', require('../routes'));
+  app.use('/api', require('../routes'));
   app.use(notFoundHandler);
   app.use(apiErrorHandler);
 
@@ -34,6 +35,29 @@ test('real API routes preserve validation, auth and JSON error response contract
   });
   assert.equal(unauthorizedBookingResponse.status, 401);
   assert.equal((await unauthorizedBookingResponse.json()).success, false);
+
+  const anonymousGoogleLoginResponse = await fetch(`${baseUrl}/google-login`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ email: 'victim@example.com' }),
+  });
+  assert.equal(anonymousGoogleLoginResponse.status, 400);
+  assert.equal((await anonymousGoogleLoginResponse.json()).code, 'GOOGLE_ID_TOKEN_REQUIRED');
+
+  const anonymousApiGoogleLoginResponse = await fetch(`${baseUrl}/api/google-login`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ email: 'victim@example.com' }),
+  });
+  assert.equal(anonymousApiGoogleLoginResponse.status, 400);
+  assert.equal((await anonymousApiGoogleLoginResponse.json()).code, 'GOOGLE_ID_TOKEN_REQUIRED');
+
+  const anonymousGoogleLinkResponse = await fetch(`${baseUrl}/google-link`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ idToken: 'untrusted-token' }),
+  });
+  assert.equal(anonymousGoogleLinkResponse.status, 401);
 
   const malformedJsonResponse = await fetch(`${baseUrl}/chatbot/chat`, {
     method: 'POST',
