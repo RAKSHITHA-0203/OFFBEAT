@@ -17,8 +17,24 @@ exports.isLoggedIn = async (req, res, next) => {
         });
     }
 
+    const jwtSecret = process.env.JWT_SECRET;
+    if (typeof jwtSecret !== 'string' || !jwtSecret.trim()) {
+        return res.status(503).json({
+            success: false,
+            message: 'Authentication is temporarily unavailable',
+        });
+    }
+
     try {
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        const decoded = jwt.verify(token, jwtSecret);
+        if (!decoded || !['string', 'number'].includes(typeof decoded.id) ||
+            (typeof decoded.id === 'string' && !decoded.id.trim()) ||
+            (typeof decoded.id === 'number' && !Number.isSafeInteger(decoded.id))) {
+            return res.status(401).json({
+                success: false,
+                message: 'Invalid token',
+            });
+        }
         req.user = await User.findByPk(decoded.id);
 
         if (!req.user) {
@@ -30,11 +46,12 @@ exports.isLoggedIn = async (req, res, next) => {
 
         next();
     } catch (error) {
-        // Handle JWT verification error
-        console.error('JWT verification error:', error);
-        return res.status(401).json({
-            success: false,
-            message: 'Invalid token',
-        });
+        if (error instanceof jwt.JsonWebTokenError || error instanceof jwt.TokenExpiredError) {
+            return res.status(401).json({
+                success: false,
+                message: 'Invalid token',
+            });
+        }
+        return next(error);
     }
 };
