@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { parseNonEmptyString } = require('../utils/requestValidation');
 
 let cachedTourismData = null;
 
@@ -593,17 +594,66 @@ const handleTourismQuery = (message, personalization = {}) => {
   };
 };
 
+const validateChatRequest = (body) => {
+  const request = body && typeof body === 'object' && !Array.isArray(body) ? body : {};
+  const parsedMessage = parseNonEmptyString(request.message, {
+    name: 'message',
+    maxLength: 2000,
+  });
+  if (!parsedMessage.valid) {
+    return { valid: false, error: parsedMessage.error };
+  }
+
+  const parsedSession = request.sessionId === undefined
+    ? { valid: true, value: 'default' }
+    : parseNonEmptyString(request.sessionId, { name: 'sessionId', maxLength: 100 });
+  if (!parsedSession.valid) {
+    return { valid: false, error: parsedSession.error };
+  }
+
+  const personalization = request.personalization === undefined
+    ? {}
+    : request.personalization;
+  if (!personalization || typeof personalization !== 'object' || Array.isArray(personalization)) {
+    return { valid: false, error: 'personalization must be an object' };
+  }
+
+  const normalizedPersonalization = {};
+  for (const field of ['regions', 'categories']) {
+    if (personalization[field] === undefined) continue;
+    if (!Array.isArray(personalization[field]) || personalization[field].length > 20) {
+      return { valid: false, error: `personalization.${field} must be an array of at most 20 strings` };
+    }
+    const values = personalization[field].map((value) =>
+      typeof value === 'string' ? value.trim() : '',
+    );
+    if (values.some((value) => !value || value.length > 100)) {
+      return { valid: false, error: `personalization.${field} must contain non-empty strings of at most 100 characters` };
+    }
+    normalizedPersonalization[field] = values;
+  }
+
+  return {
+    valid: true,
+    value: {
+      message: parsedMessage.value,
+      sessionId: parsedSession.value,
+      personalization: normalizedPersonalization,
+    },
+  };
+};
+
 // Chat endpoint
 exports.chat = (req, res) => {
   try {
-    const { message, sessionId = 'default', personalization = {} } = req.body;
-
-    if (!message || typeof message !== 'string') {
+    const validation = validateChatRequest(req.body);
+    if (!validation.valid) {
       return res.status(400).json({ 
-        error: 'Message is required',
-        response: 'Please send me a message so I can help you!'
+        error: validation.error,
+        response: 'Please send a valid message so I can help you!'
       });
     }
+    const { message, sessionId, personalization } = validation.value;
 
     // Ensure chatbot is trained
     if (!chatbotData.trained) {
@@ -780,9 +830,16 @@ exports.getStats = (req, res) => {
 
 // Clear conversation context
 exports.clearContext = (req, res) => {
-  const { sessionId } = req.body;
+  const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body)
+    ? req.body
+    : {};
+  const { sessionId } = body;
+  if (sessionId !== undefined &&
+      (typeof sessionId !== 'string' || !sessionId.trim() || sessionId.length > 100)) {
+    return res.status(400).json({ error: 'sessionId must be a non-empty string of at most 100 characters' });
+  }
   if (sessionId) {
-    chatbotData.contextMemory.delete(sessionId);
+    chatbotData.contextMemory.delete(sessionId.trim());
   } else {
     chatbotData.contextMemory.clear();
   }
