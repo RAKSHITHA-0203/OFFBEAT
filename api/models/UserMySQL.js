@@ -2,6 +2,7 @@ const { DataTypes } = require('sequelize');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { sequelize } = require('../config/mysql');
+const { getJwtExpirySeconds } = require('../utils/authTokenConfig');
 
 const User = sequelize.define('User', {
   id: {
@@ -54,7 +55,7 @@ const User = sequelize.define('User', {
 // Instance methods
 User.prototype.getJwtToken = function() {
   return jwt.sign({ id: this.id }, process.env.JWT_SECRET, {
-    expiresIn: process.env.JWT_EXPIRY,
+    expiresIn: getJwtExpirySeconds(),
   });
 };
 

@@ -8,6 +8,7 @@ const connectWithDB = require("./config/db");
 const cookieSession = require("cookie-session");
 const cookieParser = require("cookie-parser");
 const cloudinary = require("cloudinary").v2;
+const { getCookieTimeDays } = require('./utils/authTokenConfig');
 
 // connect with MySQL database
 connectWithMySQL();
@@ -81,7 +82,7 @@ app.use(cookieParser());
 app.use(
   cookieSession({
     name: "session",
-    maxAge: process.env.COOKIE_TIME * 24 * 60 * 60 * 1000,
+    maxAge: getCookieTimeDays() * 24 * 60 * 60 * 1000,
     keys: [process.env.SESSION_SECRET],
     secure: isProduction,
     sameSite: isProduction ? "none" : "lax",
@@ -92,15 +93,8 @@ app.use(
 // middleware to handle json
 app.use(express.json());
 
-// Auth request logger (register/login/google-login/logout/update-user)
-app.use((req, res, next) => {
-  const authPaths = ['/register', '/login', '/google-login', '/logout', '/update-user'];
-  if (authPaths.includes(req.path)) {
-    const email = req.body?.email ? ` email=${req.body.email}` : '';
-    console.log(`[AUTH] ${req.method} ${req.path}${email}`);
-  }
-  next();
-});
+// Log auth routes without writing user identifiers or credentials.
+app.use(require('./middlewares/authRequestLogger'));
 
 // basic health check
 app.get('/', (req, res) => {
