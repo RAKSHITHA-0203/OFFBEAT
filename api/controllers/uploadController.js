@@ -1,5 +1,21 @@
 const cloudinary = require('cloudinary').v2;
 
+const parseUploadUrl = (value) => {
+  if (typeof value !== 'string' || value.trim().length === 0 || value.length > 2048) {
+    return { valid: false, error: 'link must be a non-empty URL of at most 2048 characters' };
+  }
+  try {
+    const url = new URL(value.trim());
+    if (!['http:', 'https:'].includes(url.protocol) || !url.hostname ||
+        url.username || url.password) {
+      return { valid: false, error: 'link must be an HTTP or HTTPS URL without credentials' };
+    }
+    return { valid: true, value: url.toString() };
+  } catch (error) {
+    return { valid: false, error: 'link must be a valid HTTP or HTTPS URL' };
+  }
+};
+
 // Upload photo from file (multipart form data)
 exports.uploadPhoto = async (req, res) => {
   try {
@@ -23,7 +39,6 @@ exports.uploadPhoto = async (req, res) => {
     console.error('Upload error:', error);
     res.status(500).json({
       message: 'Error uploading files',
-      error: error.message,
     });
   }
 };
@@ -31,13 +46,15 @@ exports.uploadPhoto = async (req, res) => {
 // Upload photo from URL link
 exports.uploadByLink = async (req, res) => {
   try {
-    const { link } = req.body;
-
-    if (!link) {
-      return res.status(400).json({ message: 'No link provided' });
+    const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body)
+      ? req.body
+      : {};
+    const parsedUrl = parseUploadUrl(body.link);
+    if (!parsedUrl.valid) {
+      return res.status(400).json({ message: parsedUrl.error });
     }
 
-    const result = await cloudinary.uploader.upload(link, {
+    const result = await cloudinary.uploader.upload(parsedUrl.value, {
       folder: 'OffbeatTravelIndia/Places',
       resource_type: 'auto',
     });
@@ -47,7 +64,6 @@ exports.uploadByLink = async (req, res) => {
     console.error('Upload by link error:', error);
     res.status(500).json({
       message: 'Error uploading from link',
-      error: error.message,
     });
   }
 };
