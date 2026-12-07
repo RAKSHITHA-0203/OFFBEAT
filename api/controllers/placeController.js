@@ -2,9 +2,16 @@ const mongoose = require('mongoose');
 const Place = require('../models/Place');
 const { enrichPlacesWithImages, getFeaturedImagesForState } = require('../utils/imageEnricher');
 const {
+  escapeRegex,
   isMongoObjectId,
+  parseBoolean,
   parseNonEmptyString,
 } = require('../utils/requestValidation');
+
+const literalRegex = (value) => ({
+  $regex: escapeRegex(value),
+  $options: 'i',
+});
 
 const normalizePlaceFields = (body, { required = [] } = {}) => {
   const data = {};
@@ -7388,6 +7395,37 @@ exports.updatePlace = async (req, res) => {
 // Returns all the places in DB
 exports.getPlaces = async (req, res) => {
   try {
+    const query = { ...(req.query || {}) };
+    const queryTextFields = [
+      'region',
+      'category',
+      'direction',
+      'district',
+      'activities',
+      'activity_types',
+      'activityTypes',
+      'state',
+      'min_rating',
+      'rating',
+      'regionType',
+      'region_type',
+      'tourismType',
+      'tourism_type',
+      'budget',
+      'budget_range',
+      'season',
+      'best_season',
+      'family_friendly',
+      'familyFriendly',
+    ];
+    for (const field of queryTextFields) {
+      if (query[field] === undefined) continue;
+      if (typeof query[field] !== 'string' || query[field].length > 100) {
+        return res.status(400).json({ message: `${field} must be a string of at most 100 characters` });
+      }
+      query[field] = query[field].trim();
+    }
+
     const {
       region,
       category,
@@ -7409,15 +7447,30 @@ exports.getPlaces = async (req, res) => {
       budget_range,
       season: seasonRaw,
       best_season,
-    } = req.query;
+    } = query;
 
     const regionType = regionTypeRaw || region_type;
     const tourismType = tourismTypeRaw || tourism_type;
     const budget = budgetRaw || budget_range;
     const season = seasonRaw || best_season;
-    const minRating = ratingRaw || min_rating;
+    const minRating = ratingRaw ?? min_rating;
     const familyFriendly = familyFriendlyRaw ?? family_friendly;
     const activityTypes = activityTypesRaw || activity_types;
+    let minRatingValue;
+    if (minRating !== undefined && minRating !== '') {
+      minRatingValue = Number(minRating);
+      if (!Number.isFinite(minRatingValue) || minRatingValue < 0 || minRatingValue > 5) {
+        return res.status(400).json({ message: 'rating must be a number from 0 to 5' });
+      }
+    }
+    let familyFriendlyValue;
+    if (familyFriendly !== undefined && familyFriendly !== '') {
+      const parsedBoolean = parseBoolean(familyFriendly, { name: 'familyFriendly' });
+      if (!parsedBoolean.valid) {
+        return res.status(400).json({ message: parsedBoolean.error });
+      }
+      familyFriendlyValue = parsedBoolean.value;
+    }
 
     if (!isMongoConnected()) {
       const filteredFallback = applyFallbackFilters(fallbackPlaces, {
@@ -7448,9 +7501,9 @@ exports.getPlaces = async (req, res) => {
 
     if (region) {
       mongoFilter.$or = [
-        { region: { $regex: region, $options: 'i' } },
-        { address: { $regex: region, $options: 'i' } },
-        { direction: { $regex: region, $options: 'i' } },
+        { region: literalRegex(region) },
+        { address: literalRegex(region) },
+        { direction: literalRegex(region) },
       ];
     }
 
@@ -7459,9 +7512,9 @@ exports.getPlaces = async (req, res) => {
         ...(mongoFilter.$and || []),
         {
           $or: [
-            { category: { $regex: category, $options: 'i' } },
-            { placeType: { $regex: category, $options: 'i' } },
-            { activities: { $elemMatch: { $regex: category, $options: 'i' } } },
+            { category: literalRegex(category) },
+            { placeType: literalRegex(category) },
+            { activities: { $elemMatch: literalRegex(category) } },
           ],
         },
       ];
@@ -7470,49 +7523,49 @@ exports.getPlaces = async (req, res) => {
     if (direction) {
       mongoFilter.$and = [
         ...(mongoFilter.$and || []),
-        { direction: { $regex: direction, $options: 'i' } },
+        { direction: literalRegex(direction) },
       ];
     }
 
     if (regionType) {
       mongoFilter.$and = [
         ...(mongoFilter.$and || []),
-        { regionType: { $regex: regionType, $options: 'i' } },
+        { regionType: literalRegex(regionType) },
       ];
     }
 
     if (state) {
       mongoFilter.$and = [
         ...(mongoFilter.$and || []),
-        { state: { $regex: state, $options: 'i' } },
+        { state: literalRegex(state) },
       ];
     }
 
     if (tourismType) {
       mongoFilter.$and = [
         ...(mongoFilter.$and || []),
-        { tourismType: { $regex: tourismType, $options: 'i' } },
+        { tourismType: literalRegex(tourismType) },
       ];
     }
 
     if (activities) {
       mongoFilter.$and = [
         ...(mongoFilter.$and || []),
-        { activities: { $elemMatch: { $regex: activities, $options: 'i' } } },
+        { activities: { $elemMatch: literalRegex(activities) } },
       ];
     }
 
     if (activityTypes) {
       mongoFilter.$and = [
         ...(mongoFilter.$and || []),
-        { activityTypes: { $elemMatch: { $regex: activityTypes, $options: 'i' } } },
+        { activityTypes: { $elemMatch: literalRegex(activityTypes) } },
       ];
     }
 
     if (district) {
       mongoFilter.$and = [
         ...(mongoFilter.$and || []),
-        { district: { $regex: district, $options: 'i' } },
+        { district: literalRegex(district) },
       ];
     }
 
@@ -7520,24 +7573,22 @@ exports.getPlaces = async (req, res) => {
       mongoFilter.$and = [
         ...(mongoFilter.$and || []),
         {
-          bestSeason: { $elemMatch: { $regex: season, $options: 'i' } },
+          bestSeason: { $elemMatch: literalRegex(season) },
         },
       ];
     }
 
-    if (minRating) {
+    if (minRatingValue !== undefined) {
       mongoFilter.$and = [
         ...(mongoFilter.$and || []),
-        { rating: { $gte: Number(minRating) } },
+        { rating: { $gte: minRatingValue } },
       ];
     }
 
-    if (familyFriendly !== undefined) {
-      const normalized = String(familyFriendly).toLowerCase();
-      const boolValue = normalized === 'true' || normalized === '1' || normalized === 'yes';
+    if (familyFriendlyValue !== undefined) {
       mongoFilter.$and = [
         ...(mongoFilter.$and || []),
-        { familyFriendly: boolValue },
+        { familyFriendly: familyFriendlyValue },
       ];
     }
 
@@ -7622,7 +7673,10 @@ exports.singlePlace = async (req, res) => {
 // Search Places in the DB
 exports.searchPlaces = async (req, res) => {
   try {
-    const searchword = String(req.params.key || '').trim();
+    if (typeof req.params?.key !== 'string' || req.params.key.length > 100) {
+      return res.status(400).json({ message: 'Search query must be a string of at most 100 characters' });
+    }
+    const searchword = req.params.key.trim();
 
     if (!isMongoConnected()) {
       const matches = fallbackPlaces.filter((place) =>
@@ -7641,9 +7695,9 @@ exports.searchPlaces = async (req, res) => {
 
     const searchMatches = await Place.find({
       $or: [
-        { address: { $regex: searchword, $options: "i" } },
-        { title: { $regex: searchword, $options: "i" } },
-        { state: { $regex: searchword, $options: "i" } },
+        { address: literalRegex(searchword) },
+        { title: literalRegex(searchword) },
+        { state: literalRegex(searchword) },
       ],
     });
 
