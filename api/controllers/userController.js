@@ -5,6 +5,7 @@ const cloudinary = require('cloudinary').v2;
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const cookieToken = require('../utils/cookieToken');
+const { getCookieTimeDays, getJwtExpirySeconds } = require('../utils/authTokenConfig');
 const CustomError = require('../utils/customError');
 const {
   parseEmail,
@@ -12,6 +13,16 @@ const {
 } = require('../utils/requestValidation');
 
 const demoUsers = new Map();
+
+const isAuthenticationConfigured = () =>
+  typeof process.env.JWT_SECRET === 'string' && Boolean(process.env.JWT_SECRET.trim());
+
+const authenticationUnavailable = (res) =>
+  res.status(503).json({
+    success: false,
+    message: 'Authentication is temporarily unavailable',
+    code: 'AUTH_SERVICE_UNAVAILABLE',
+  });
 
 const parsePassword = (value) => {
   if (typeof value !== 'string' || value.length === 0 || value.length > 128) {
@@ -45,16 +56,21 @@ const getSafeUser = (user) => {
 };
 
 const sendAuthResponse = (user, res) => {
+  if (!isAuthenticationConfigured()) {
+    return authenticationUnavailable(res);
+  }
+
   if (user && typeof user.getJwtToken === 'function') {
     return cookieToken(user, res);
   }
 
-  const jwtSecret = process.env.JWT_SECRET || 'temporary-jwt-secret-change-me';
-  const jwtExpiry = process.env.JWT_EXPIRY || '7d';
-  const cookieTimeDays = Number(process.env.COOKIE_TIME) || 7;
+  const jwtSecret = process.env.JWT_SECRET;
+  const cookieTimeDays = getCookieTimeDays();
   const isProduction = process.env.NODE_ENV === 'production';
 
-  const token = jwt.sign({ id: user.id }, jwtSecret, { expiresIn: jwtExpiry });
+  const token = jwt.sign({ id: user.id }, jwtSecret, {
+    expiresIn: getJwtExpirySeconds(),
+  });
 
   return res
     .status(200)
@@ -120,6 +136,7 @@ exports.register = async (req, res, next) => {
     email: parsedEmail.value,
     password: parsedPassword.value,
   };
+  if (!isAuthenticationConfigured()) return authenticationUnavailable(res);
 
   try {
     const { name, password } = normalizedBody;
@@ -167,7 +184,7 @@ exports.register = async (req, res, next) => {
     } catch (fallbackErr) {
       console.error('Registration error:', err);
       console.error('Registration fallback error:', fallbackErr);
-      return res.status(500).json({ message: 'Error during registration', error: err?.message || 'unknown_error' });
+      return res.status(500).json({ message: 'Error during registration', error: 'internal_error' });
     }
   }
 };
@@ -190,6 +207,7 @@ exports.login = async (req, res, next) => {
     email: parsedEmail.value,
     password: parsedPassword.value,
   };
+  if (!isAuthenticationConfigured()) return authenticationUnavailable(res);
 
   try {
     const { email: normalizedEmail, password } = normalizedBody;
@@ -211,9 +229,10 @@ exports.login = async (req, res, next) => {
 
       const demoUser = demoUsers.get(normalizedEmail);
       if (!demoUser) {
-        return res.status(401).json({
-          message: 'User not identified. Please create an account.',
-          code: 'USER_NOT_IDENTIFIED',
+        return res.status(503).json({
+          success: false,
+          message: 'Authentication is temporarily unavailable',
+          code: 'AUTH_SERVICE_UNAVAILABLE',
         });
       }
 
@@ -226,7 +245,7 @@ exports.login = async (req, res, next) => {
     } catch (fallbackErr) {
       console.error('Login error:', err);
       console.error('Login fallback error:', fallbackErr);
-      return res.status(500).json({ message: 'Error during login', error: err?.message || 'unknown_error' });
+      return res.status(500).json({ message: 'Error during login', error: 'internal_error' });
     }
   }
 };
@@ -256,6 +275,7 @@ exports.googleLogin = async (req, res, next) => {
     email: parsedEmail.value,
     picture: parsedPicture.value,
   };
+  if (!isAuthenticationConfigured()) return authenticationUnavailable(res);
 
   try {
     const { name, email: normalizedEmail, picture } = normalizedBody;
@@ -301,7 +321,7 @@ exports.googleLogin = async (req, res, next) => {
     } catch (fallbackErr) {
       console.error('Google login error:', err);
       console.error('Google login fallback error:', fallbackErr);
-      return res.status(500).json({ message: 'Error during google login', error: err?.message || 'unknown_error' });
+      return res.status(500).json({ message: 'Error during google login', error: 'internal_error' });
     }
   }
 };
@@ -319,8 +339,8 @@ exports.uploadPicture = async (req, res, next) => {
       message: 'Picture uploaded successfully',
     });
   } catch (err) {
-    console.error('Picture URL validation failed:', err);
-    res.status(500).json({ message: 'Error uploading picture', error: err.message });
+    console.error('Picture upload failed:', err);
+    res.status(500).json({ message: 'Error uploading picture', error: 'internal_error' });
   }
 };
 
@@ -375,7 +395,7 @@ exports.updateUserDetails = async (req, res, next) => {
     });
   } catch (err) {
     console.error('User profile update failed:', err);
-    res.status(500).json({ message: 'Error updating user details', error: err.message });
+    res.status(500).json({ message: 'Error updating user details', error: 'internal_error' });
   }
 };
 
@@ -388,8 +408,8 @@ exports.logout = async (req, res, next) => {
       message: 'Logout successful',
     });
   } catch (err) {
-    console.log(err);
-    res.status(500).json({ message: 'Error during logout', error: err.message });
+    console.error('Logout failed:', err);
+    res.status(500).json({ message: 'Error during logout', error: 'internal_error' });
   }
 };
 
@@ -418,7 +438,8 @@ exports.getCurrentUser = async (req, res) => {
 
     return res.status(200).json({ success: true, user: safeUser, metrics });
   } catch (error) {
-    return res.status(500).json({ success: false, message: 'Failed to load profile', error: error.message });
+    console.error('Profile retrieval failed:', error);
+    return res.status(500).json({ success: false, message: 'Failed to load profile', error: 'internal_error' });
   }
 };
 
@@ -436,7 +457,8 @@ exports.getCurrentUserListings = async (req, res) => {
     const listings = await Place.find({ owner: req.user.id });
     return res.status(200).json({ success: true, listings: Array.isArray(listings) ? listings : [] });
   } catch (error) {
-    return res.status(500).json({ success: false, message: 'Failed to load listings', error: error.message });
+    console.error('User listings retrieval failed:', error);
+    return res.status(500).json({ success: false, message: 'Failed to load listings', error: 'internal_error' });
   }
 };
 
@@ -466,7 +488,8 @@ exports.getCurrentUserBookings = async (req, res) => {
       bookings: Array.isArray(hostBookings) ? hostBookings : [],
     });
   } catch (error) {
-    return res.status(500).json({ success: false, message: 'Failed to load bookings', error: error.message });
+    console.error('User bookings retrieval failed:', error);
+    return res.status(500).json({ success: false, message: 'Failed to load bookings', error: 'internal_error' });
   }
 };
 
@@ -509,7 +532,8 @@ exports.getCurrentUserReviews = async (req, res) => {
 
     return res.status(200).json({ success: true, reviews });
   } catch (error) {
-    return res.status(500).json({ success: false, message: 'Failed to load reviews', error: error.message });
+    console.error('User reviews retrieval failed:', error);
+    return res.status(500).json({ success: false, message: 'Failed to load reviews', error: 'internal_error' });
   }
 };
 
@@ -523,6 +547,7 @@ exports.getCurrentUserSaved = async (req, res) => {
     const saved = parseSavedPlaces(req.user);
     return res.status(200).json({ success: true, saved });
   } catch (error) {
-    return res.status(500).json({ success: false, message: 'Failed to load saved places', error: error.message });
+    console.error('Saved places retrieval failed:', error);
+    return res.status(500).json({ success: false, message: 'Failed to load saved places', error: 'internal_error' });
   }
 };

@@ -111,3 +111,85 @@ test('profile endpoints validate names and image URLs', async () => {
   }, invalidProfile);
   assert.equal(invalidProfile.statusCode, 400);
 });
+
+test('login reports database outages separately from unknown users', async () => {
+  const previousSecret = process.env.JWT_SECRET;
+  const originalFindOne = User.findOne;
+  const previousConsoleError = console.error;
+  process.env.JWT_SECRET = 'user-controller-test-secret';
+  User.findOne = async () => {
+    throw new Error('database connection string');
+  };
+  console.error = () => {};
+  try {
+    const res = makeResponse();
+    await userController.login({
+      body: {
+        email: `outage-${Date.now()}@example.com`,
+        password: 'valid-password',
+      },
+    }, res);
+    assert.equal(res.statusCode, 503);
+    assert.equal(res.body.code, 'AUTH_SERVICE_UNAVAILABLE');
+  } finally {
+    User.findOne = originalFindOne;
+    console.error = previousConsoleError;
+    if (previousSecret === undefined) delete process.env.JWT_SECRET;
+    else process.env.JWT_SECRET = previousSecret;
+  }
+});
+
+test('profile failures use stable public error codes rather than exception details', async () => {
+  const previousConsoleError = console.error;
+  console.error = () => {};
+  try {
+    const profileResponse = makeResponse();
+    await userController.getCurrentUser({
+      user: {
+        toJSON() {
+          throw new Error('private database detail');
+        },
+      },
+    }, profileResponse);
+    assert.equal(profileResponse.statusCode, 500);
+    assert.equal(profileResponse.body.error, 'internal_error');
+    assert.equal(JSON.stringify(profileResponse.body).includes('private database detail'), false);
+  } finally {
+    console.error = previousConsoleError;
+  }
+});
+
+test('authentication endpoints refuse to create tokens without JWT configuration', async () => {
+  const previousSecret = process.env.JWT_SECRET;
+  const originalFindOne = User.findOne;
+  const originalCreate = User.create;
+  let databaseCalls = 0;
+  delete process.env.JWT_SECRET;
+  User.findOne = async () => {
+    databaseCalls += 1;
+    return null;
+  };
+  User.create = async () => {
+    databaseCalls += 1;
+    return null;
+  };
+  try {
+    const requests = [
+      [userController.register, { name: 'Person', email: 'person@example.com', password: 'pass' }],
+      [userController.login, { email: 'person@example.com', password: 'pass' }],
+      [userController.googleLogin, { email: 'person@example.com', name: 'Person' }],
+    ];
+    for (const [handler, body] of requests) {
+      const res = makeResponse();
+      await handler({ body }, res);
+      assert.equal(res.statusCode, 503);
+      assert.equal(res.body.code, 'AUTH_SERVICE_UNAVAILABLE');
+    }
+    assert.equal(databaseCalls, 0);
+  } finally {
+    User.findOne = originalFindOne;
+    User.create = originalCreate;
+    if (previousSecret === undefined) delete process.env.JWT_SECRET;
+    else process.env.JWT_SECRET = previousSecret;
+  }
+});

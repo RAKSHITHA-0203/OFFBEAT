@@ -1,10 +1,13 @@
+const { getCookieTimeDays } = require('./authTokenConfig');
+
 const cookieToken = (user, res) => {
     const token = user.getJwtToken();
     const isProduction = process.env.NODE_ENV === 'production';
+    const cookieDays = getCookieTimeDays();
 
     const options = {
         expires: new Date(
-            Date.now() + process.env.COOKIE_TIME * 24 * 60 * 60 * 1000
+            Date.now() + cookieDays * 24 * 60 * 60 * 1000
         ),
         httpOnly: true, // makes the token available only to backend
         secure: isProduction,
