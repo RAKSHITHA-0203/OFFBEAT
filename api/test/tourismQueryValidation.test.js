@@ -93,3 +93,23 @@ test('personalized tourism preserves valid default and bounded responses', async
     assert.ok(response.body.results.length <= 100);
   }
 });
+
+test('tourism endpoint errors retain stable response fields without internal details', async () => {
+  const originalConsoleError = console.error;
+  console.error = () => {};
+  try {
+    const response = mockResponse();
+    const request = Object.defineProperty({}, 'params', {
+      get() {
+        throw new Error('private storage detail');
+      },
+    });
+    await tourismController.getDestinationInfo(request, response);
+    assert.equal(response.statusCode, 500);
+    assert.equal(response.body.message, 'Error fetching destination info');
+    assert.equal(response.body.error, 'internal_error');
+    assert.equal(JSON.stringify(response.body).includes('private storage detail'), false);
+  } finally {
+    console.error = originalConsoleError;
+  }
+});
