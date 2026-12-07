@@ -164,6 +164,12 @@ exports.getCategories = async (req, res) => {
 exports.getCategoryImages = async (req, res) => {
   try {
     const { category } = req.params;
+    if (typeof category !== 'string' || category.length > 100) {
+      return res.status(400).json({
+        message: 'Category must be a string of at most 100 characters',
+        success: false,
+      });
+    }
 
     const manifest = buildManifestFromPlaces();
     const match = manifest.categories.find(
@@ -182,11 +188,15 @@ exports.getCategoryImages = async (req, res) => {
     }
 
     // List files from the category folder
-    const categoryPath = path.join(
-      __dirname,
-      '../..',
-      `client/public/assets/raw-dataset/${category}`
-    );
+    const categoryRoot = path.resolve(__dirname, '../..', 'client/public/assets/raw-dataset');
+    const categorySlug = slugify(category);
+    const categoryPath = path.resolve(categoryRoot, categorySlug);
+    if (!categoryPath.startsWith(`${categoryRoot}${path.sep}`)) {
+      return res.status(400).json({
+        message: 'Invalid category path',
+        success: false,
+      });
+    }
 
     if (!fs.existsSync(categoryPath)) {
       return res.status(404).json({
@@ -202,7 +212,7 @@ exports.getCategoryImages = async (req, res) => {
         .filter((file) => /\.(jpg|jpeg|png|gif|webp)$/i.test(file))
         .map((file) => ({
           name: file,
-          url: `/assets/raw-dataset/${category}/${file}`,
+          url: `/assets/raw-dataset/${categorySlug}/${file}`,
         }));
     } catch (err) {
       console.log('Error reading category images:', err);
