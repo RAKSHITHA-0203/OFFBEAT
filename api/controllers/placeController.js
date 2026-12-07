@@ -7648,15 +7648,18 @@ exports.singlePlace = async (req, res) => {
     if (!isMongoConnected()) {
       const place = fallbackPlaces.find((item) => item._id === id);
       if (!place) {
-        return res.status(400).json({
+        return res.status(404).json({
           message: 'Place not found',
         });
       }
       return res.status(200).json({ place });
     }
+    if (!isMongoObjectId(id)) {
+      return res.status(400).json({ message: 'id must be a valid place ID' });
+    }
     const place = await Place.findById(id);
     if (!place) {
-      return res.status(400).json({
+      return res.status(404).json({
         message: 'Place not found',
       });
     }
