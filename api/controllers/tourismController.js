@@ -7012,10 +7012,10 @@ exports.getDestinationInfo = async (req, res) => {
       destination,
     });
   } catch (err) {
-    console.log(err);
+    console.error('Tourism endpoint failed:', err);
     res.status(500).json({
       message: 'Error fetching destination info',
-      error: err.message,
+      error: 'internal_error',
     });
   }
 };
@@ -7041,10 +7041,10 @@ exports.getDestinationsByCategory = async (req, res) => {
       destinations,
     });
   } catch (err) {
-    console.log(err);
+    console.error('Tourism endpoint failed:', err);
     res.status(500).json({
       message: 'Error fetching destinations by category',
-      error: err.message,
+      error: 'internal_error',
     });
   }
 };
@@ -7068,10 +7068,10 @@ exports.getDestinationsByRegion = async (req, res) => {
       destinations,
     });
   } catch (err) {
-    console.log(err);
+    console.error('Tourism endpoint failed:', err);
     res.status(500).json({
       message: 'Error fetching destinations by region',
-      error: err.message,
+      error: 'internal_error',
     });
   }
 };
@@ -7135,10 +7135,10 @@ exports.searchDestinations = async (req, res) => {
       results: enrichPlacesWithImages(scoredResults),
     });
   } catch (err) {
-    console.log(err);
+    console.error('Tourism endpoint failed:', err);
     res.status(500).json({
       message: 'Error searching destinations',
-      error: err.message,
+      error: 'internal_error',
     });
   }
 };
@@ -7204,10 +7204,10 @@ exports.getPrefixSuggestions = async (req, res) => {
       suggestions,
     });
   } catch (err) {
-    console.log(err);
+    console.error('Tourism endpoint failed:', err);
     res.status(500).json({
       message: 'Error fetching prefix suggestions',
-      error: err.message,
+      error: 'internal_error',
     });
   }
 };
@@ -7286,10 +7286,10 @@ exports.getPersonalizedDestinations = async (req, res) => {
       results: destinations.slice(0, limit),
     });
   } catch (err) {
-    console.log(err);
+    console.error('Tourism endpoint failed:', err);
     res.status(500).json({
       message: 'Error fetching personalized destinations',
-      error: err.message,
+      error: 'internal_error',
     });
   }
 };
@@ -7321,10 +7321,10 @@ exports.getCategories = async (req, res) => {
       categories,
     });
   } catch (err) {
-    console.log(err);
+    console.error('Tourism endpoint failed:', err);
     res.status(500).json({
       message: 'Error fetching categories',
-      error: err.message,
+      error: 'internal_error',
     });
   }
 };
@@ -7345,10 +7345,10 @@ exports.getRegions = async (req, res) => {
       regions,
     });
   } catch (err) {
-    console.log(err);
+    console.error('Tourism endpoint failed:', err);
     res.status(500).json({
       message: 'Error fetching regions',
-      error: err.message,
+      error: 'internal_error',
     });
   }
 };
@@ -7380,10 +7380,10 @@ exports.getRandomDestinations = async (req, res) => {
       destinations: random,
     });
   } catch (err) {
-    console.log(err);
+    console.error('Tourism endpoint failed:', err);
     res.status(500).json({
       message: 'Error fetching random destinations',
-      error: err.message,
+      error: 'internal_error',
     });
   }
 };
@@ -7399,10 +7399,10 @@ exports.getAllDestinations = async (req, res) => {
       destinations: places,
     });
   } catch (err) {
-    console.log(err);
+    console.error('Tourism endpoint failed:', err);
     res.status(500).json({
       message: 'Error fetching all destinations',
-      error: err.message,
+      error: 'internal_error',
     });
   }
 };
