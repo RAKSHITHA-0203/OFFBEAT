@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const multer = require('multer');
+const os = require('os');
 
 // Import controllers
 const userController = require('../controllers/userController');
@@ -20,7 +21,14 @@ const { isLoggedIn } = require('../middlewares/user');
 const imagesRouter = require('./images');
 
 // Configure multer for file uploads
-const upload = multer({ dest: '/tmp' });
+const upload = multer({
+  dest: os.tmpdir(),
+  limits: {
+    files: 10,
+    fileSize: 10 * 1024 * 1024,
+    parts: 30,
+  },
+});
 
 const validateRecommendationInput = (body) => {
   if (body === undefined || body === null) return { valid: true, value: {} };
