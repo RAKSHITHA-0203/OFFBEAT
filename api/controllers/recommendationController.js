@@ -254,17 +254,16 @@ exports.trackInteraction = async (req, res) => {
     }
     const userId = req.user?.id;
 
-    // Store in analytics (will be used for ML later)
-    const analyticsController = require('./analyticsController');
-    
-    analyticsController.trackEvent({
-      body: {
-        type: `user_${action}`,
-        payload: { placeId, userId },
-        sessionId: req.sessionID || 'anonymous',
-        timestamp: new Date().toISOString()
-      }
-    }, { status: () => ({ json: () => {} }) });
+    const analyticsService = require('../services/analyticsService');
+    await analyticsService.recordEvent({
+      type: `user_${action}`,
+      payload: { placeId, userId },
+      path: '',
+      referrer: '',
+      userAgent: '',
+      sessionId: req.sessionID || 'anonymous',
+      timestamp: new Date().toISOString(),
+    });
 
     res.json({ success: true });
   } catch (error) {
