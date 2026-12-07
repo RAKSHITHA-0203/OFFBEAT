@@ -1,21 +1,5 @@
-const User = require('../models/UserMySQL');
 const { parseNonEmptyString } = require('../utils/requestValidation');
-
-const MAX_EVENTS = 2000;
-const MAX_PREF_ITEMS = 30;
-const CATEGORY_KEYWORDS = ['heritage', 'beach', 'nature', 'adventure', 'religious'];
-const REGION_KEYWORDS = ['north', 'south', 'east', 'west', 'north east', 'northeast'];
-
-const analyticsStore = {
-  events: [],
-};
-
-const pushEvent = (event) => {
-  analyticsStore.events.push(event);
-  if (analyticsStore.events.length > MAX_EVENTS) {
-    analyticsStore.events.shift();
-  }
-};
+const analyticsService = require('../services/analyticsService');
 
 const countBy = (items, selector) => {
   return items.reduce((acc, item) => {
@@ -31,80 +15,6 @@ const toTopList = (counts, limit = 5) => {
     .map(([label, value]) => ({ label, value }))
     .sort((a, b) => b.value - a.value)
     .slice(0, limit);
-};
-
-const normalizeTerm = (term) => term?.toLowerCase().trim();
-
-const extractSignalsFromTerms = (terms = []) => {
-  const categories = new Set();
-  const regions = new Set();
-
-  terms.forEach((term) => {
-    const normalized = normalizeTerm(term);
-    if (!normalized) return;
-    CATEGORY_KEYWORDS.forEach((cat) => {
-      if (normalized.includes(cat)) categories.add(cat);
-    });
-    REGION_KEYWORDS.forEach((reg) => {
-      if (normalized.includes(reg)) regions.add(reg);
-    });
-  });
-
-  return {
-    categories: Array.from(categories),
-    regions: Array.from(regions),
-  };
-};
-
-const mergeUnique = (existing = [], additions = []) => {
-  const combined = [...additions, ...existing]
-    .map((item) => normalizeTerm(item))
-    .filter(Boolean);
-  return Array.from(new Set(combined)).slice(0, MAX_PREF_ITEMS);
-};
-
-const buildSignalsFromPayload = (payload = {}) => {
-  const termSeeds = [
-    payload.term,
-    payload.label,
-    payload.name,
-    payload.title,
-    payload.address,
-    payload.state,
-    payload.category,
-    payload.region,
-  ].filter(Boolean);
-
-  const { categories, regions } = extractSignalsFromTerms(termSeeds);
-  if (payload.category) categories.push(payload.category);
-  if (payload.region) regions.push(payload.region);
-
-  return {
-    terms: termSeeds,
-    categories,
-    regions,
-  };
-};
-
-const updateUserPreferences = async (userId, payload) => {
-  try {
-    const user = await User.findByPk(userId);
-    if (!user) return;
-
-    const existing = user.preferences || { terms: [], categories: [], regions: [] };
-    const signals = buildSignalsFromPayload(payload);
-
-    user.preferences = {
-      terms: mergeUnique(existing.terms, signals.terms),
-      categories: mergeUnique(existing.categories, signals.categories),
-      regions: mergeUnique(existing.regions, signals.regions),
-      updatedAt: new Date().toISOString(),
-    };
-
-    await user.save();
-  } catch (error) {
-    console.warn('Failed to update user preferences', error.message);
-  }
 };
 
 exports.trackEvent = async (req, res) => {
@@ -135,8 +45,10 @@ exports.trackEvent = async (req, res) => {
       }
     }
     if (payload.userId !== undefined &&
-        !['string', 'number'].includes(typeof payload.userId)) {
-      errors.push({ field: 'payload.userId', message: 'userId must be a string or number' });
+        (!['string', 'number'].includes(typeof payload.userId) ||
+         (typeof payload.userId === 'string' &&
+          (!payload.userId.trim() || payload.userId.length > 128)))) {
+      errors.push({ field: 'payload.userId', message: 'userId must be a non-empty string of at most 128 characters or a number' });
     }
     if (typeof payload.userId === 'number' && !Number.isSafeInteger(payload.userId)) {
       errors.push({ field: 'payload.userId', message: 'userId must be a safe integer' });
@@ -165,24 +77,22 @@ exports.trackEvent = async (req, res) => {
     sessionId: metadata.sessionId || 'anonymous',
     timestamp: new Date().toISOString(),
   };
-  pushEvent(event);
-
-  const trackableTypes = new Set([
-    'search',
-    'suggestion_select',
-    'tourism_click',
-    'view_place',
-  ]);
-
-  if (normalizedPayload.userId && trackableTypes.has(event.type)) {
-    await updateUserPreferences(normalizedPayload.userId, normalizedPayload);
+  try {
+    await analyticsService.recordEvent(event);
+  } catch (error) {
+    console.error('Failed to persist analytics event:', error);
+    return res.status(500).json({
+      success: false,
+      message: 'Failed to record analytics event',
+      error: 'internal_error',
+    });
   }
 
   res.status(200).json({ success: true });
 };
 
 exports.getSummary = (req, res) => {
-  const events = analyticsStore.events;
+  const events = analyticsService.getEvents();
   const pageViews = events.filter((e) => e.type === 'page_view');
   const searches = events.filter((e) => e.type === 'search');
   const listingViews = events.filter((e) => e.type === 'view_place');

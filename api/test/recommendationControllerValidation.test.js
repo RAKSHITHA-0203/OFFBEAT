@@ -1,6 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const Place = require('../models/Place');
+const User = require('../models/UserMySQL');
+const analyticsService = require('../services/analyticsService');
 const recommendationController = require('../controllers/recommendationController');
 
 const makeResponse = () => ({
@@ -90,4 +92,123 @@ test('interaction tracking rejects unknown actions and malformed place IDs', asy
     body: { action: 'view', placeId: { $ne: null } },
   }, invalidId);
   assert.equal(invalidId.statusCode, 400);
+});
+
+test('interaction tracking persists user interactions and reports database failures', async () => {
+  const originalFindByPk = User.findByPk;
+  const originalConsoleError = console.error;
+  let savedPreferences;
+  User.findByPk = async () => ({
+    preferences: { terms: [], categories: [], regions: [] },
+    save: async function() {
+      savedPreferences = this.preferences;
+    },
+  });
+  console.error = () => {};
+
+  try {
+    const successResponse = makeResponse();
+    await recommendationController.trackInteraction({
+      body: {
+        action: 'view',
+        placeId: '507f1f77bcf86cd799439011',
+      },
+      user: { id: 42 },
+    }, successResponse);
+    assert.deepEqual(successResponse.body, { success: true });
+    assert.deepEqual(savedPreferences.interactions, [{
+      action: 'view',
+      placeId: '507f1f77bcf86cd799439011',
+      timestamp: savedPreferences.updatedAt,
+    }]);
+
+    User.findByPk = async () => ({
+      preferences: {},
+      save: async () => {
+        throw new Error('database persistence unavailable');
+      },
+    });
+    const failedResponse = makeResponse();
+    await recommendationController.trackInteraction({
+      body: {
+        action: 'favorite',
+        placeId: '507f1f77bcf86cd799439011',
+      },
+      user: { id: 42 },
+    }, failedResponse);
+    assert.equal(failedResponse.statusCode, 500);
+    assert.deepEqual(failedResponse.body, { error: 'Failed to track interaction' });
+  } finally {
+    User.findByPk = originalFindByPk;
+    console.error = originalConsoleError;
+  }
+});
+
+test('interaction tracking fails when the database user no longer exists', async () => {
+  const originalFindByPk = User.findByPk;
+  const originalConsoleError = console.error;
+  const initialEventCount = analyticsService.getEvents().length;
+  User.findByPk = async () => null;
+  console.error = () => {};
+
+  try {
+    const response = makeResponse();
+    await recommendationController.trackInteraction({
+      body: {
+        action: 'view',
+        placeId: '507f1f77bcf86cd799439011',
+      },
+      user: { id: 404 },
+    }, response);
+
+    assert.equal(response.statusCode, 500);
+    assert.deepEqual(response.body, { error: 'Failed to track interaction' });
+    assert.equal(analyticsService.getEvents().length, initialEventCount);
+  } finally {
+    User.findByPk = originalFindByPk;
+    console.error = originalConsoleError;
+  }
+});
+
+test('interaction persistence normalizes malformed preferences and preserves valid fields', async () => {
+  const originalFindByPk = User.findByPk;
+  const initialPreferences = [
+    undefined,
+    null,
+    'unexpected-format',
+    42,
+    ['unexpected-array'],
+    {
+      savedPlaces: ['place-1'],
+      terms: ['nature'],
+      interactions: 'unexpected-list',
+    },
+  ];
+
+  try {
+    for (const preferences of initialPreferences) {
+      const user = {
+        preferences,
+        async save() {},
+      };
+      User.findByPk = async () => user;
+
+      const response = makeResponse();
+      await recommendationController.trackInteraction({
+        body: { action: 'favorite' },
+        user: { id: 42 },
+      }, response);
+
+      assert.deepEqual(response.body, { success: true });
+      assert.equal(Array.isArray(user.preferences.interactions), true);
+      assert.equal(user.preferences.interactions.length, 1);
+      assert.equal(user.preferences.interactions[0].action, 'favorite');
+      if (preferences && !Array.isArray(preferences) && typeof preferences === 'object') {
+        assert.deepEqual(user.preferences.savedPlaces, ['place-1']);
+        assert.deepEqual(user.preferences.terms, ['nature']);
+      }
+    }
+  } finally {
+    User.findByPk = originalFindByPk;
+  }
 });

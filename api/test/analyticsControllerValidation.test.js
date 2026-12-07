@@ -1,5 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const User = require('../models/UserMySQL');
 const analyticsController = require('../controllers/analyticsController');
 
 const makeResponse = () => ({
@@ -29,6 +30,7 @@ test('analytics endpoint rejects invalid event and metadata payloads without rec
     { type: 'search', payload: [] },
     { type: 'search', payload: { term: { $ne: null } } },
     { type: 'search', payload: { userId: { $ne: null } } },
+    { type: 'search', payload: { userId: 'x'.repeat(129) } },
     { type: 'search', payload: {}, sessionId: 'x'.repeat(101) },
     { type: 'search', payload: { value: 'x'.repeat(20001) } },
   ];
@@ -60,4 +62,85 @@ test('analytics endpoint records valid events using the established response sha
   assert.equal(summary.searches, 1);
   assert.equal(summary.topDestinations[0].label, 'hidden valley');
   assert.equal(summary.recentEvents[0].path, '/search');
+});
+
+test('analytics endpoint reports preference persistence failures without recording the event', async () => {
+  const originalFindByPk = User.findByPk;
+  const originalConsoleError = console.error;
+  const initialCount = getSummary().totalEvents;
+  User.findByPk = async () => ({
+    preferences: { terms: [], categories: [], regions: [] },
+    save: async () => {
+      throw new Error('private database failure');
+    },
+  });
+  console.error = () => {};
+
+  try {
+    const res = makeResponse();
+    await analyticsController.trackEvent({
+      body: {
+        type: 'search',
+        payload: { userId: 42, term: 'beach' },
+      },
+    }, res);
+
+    assert.equal(res.statusCode, 500);
+    assert.deepEqual(res.body, {
+      success: false,
+      message: 'Failed to record analytics event',
+      error: 'internal_error',
+    });
+    assert.equal(getSummary().totalEvents, initialCount);
+  } finally {
+    User.findByPk = originalFindByPk;
+    console.error = originalConsoleError;
+  }
+});
+
+test('analytics preference updates normalize malformed JSON and retain valid custom fields', async () => {
+  const originalFindByPk = User.findByPk;
+  const preferenceValues = [
+    undefined,
+    null,
+    'unexpected-format',
+    42,
+    ['unexpected-array'],
+    {
+      savedPlaces: ['place-1'],
+      terms: 'unexpected-list',
+      categories: null,
+    },
+  ];
+
+  try {
+    for (const preferences of preferenceValues) {
+      let saveCount = 0;
+      const user = {
+        preferences,
+        async save() {
+          saveCount += 1;
+        },
+      };
+      User.findByPk = async () => user;
+
+      const res = makeResponse();
+      await analyticsController.trackEvent({
+        body: {
+          type: 'search',
+          payload: { userId: 42, term: 'beach' },
+        },
+      }, res);
+
+      assert.equal(res.statusCode, 200);
+      assert.ok(Array.isArray(user.preferences.terms));
+      assert.ok(user.preferences.terms.includes('beach'));
+      assert.equal(saveCount, 1);
+      if (preferences && !Array.isArray(preferences) && typeof preferences === 'object') {
+        assert.deepEqual(user.preferences.savedPlaces, ['place-1']);
+      }
+    }
+  } finally {
+    User.findByPk = originalFindByPk;
+  }
 });
