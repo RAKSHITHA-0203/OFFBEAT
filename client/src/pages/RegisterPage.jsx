@@ -161,9 +161,9 @@ const RegisterPage = () => {
           {/* Legal */}
           <p className="text-center text-white/40 text-xs mt-8 leading-relaxed font-light">
             By signing up, you agree to our{' '}
-            <a href="#" className="text-[#C9A96E]/80 hover:text-[#D4B896] transition">Terms</a>
+            <Link to="/terms" className="text-[#C9A96E]/80 hover:text-[#D4B896] transition">Terms</Link>
             {' '}and{' '}
-            <a href="#" className="text-[#C9A96E]/80 hover:text-[#D4B896] transition">Privacy</a>
+            <Link to="/privacy" className="text-[#C9A96E]/80 hover:text-[#D4B896] transition">Privacy</Link>
           </p>
         </div>
       </div>
