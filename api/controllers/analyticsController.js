@@ -1,4 +1,5 @@
 const User = require('../models/UserMySQL');
+const { parseNonEmptyString } = require('../utils/requestValidation');
 
 const MAX_EVENTS = 2000;
 const MAX_PREF_ITEMS = 30;
@@ -107,14 +108,61 @@ const updateUserPreferences = async (userId, payload) => {
 };
 
 exports.trackEvent = async (req, res) => {
-  const { type, payload, path, referrer, userAgent, sessionId } = req.body || {};
+  const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body)
+    ? req.body
+    : {};
+  const parsedType = parseNonEmptyString(body.type, { name: 'type', maxLength: 80 });
+  const payload = body.payload === undefined ? {} : body.payload;
+  let normalizedPayload = payload;
+  const textFields = ['path', 'referrer', 'userAgent', 'sessionId'];
+  const fieldLimits = { path: 2048, referrer: 2048, userAgent: 500, sessionId: 100 };
+  const errors = [];
+
+  if (!parsedType.valid) errors.push({ field: 'type', message: parsedType.error });
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    errors.push({ field: 'payload', message: 'payload must be an object' });
+  } else {
+    normalizedPayload = { ...payload };
+    if (Object.keys(payload).length > 50 || JSON.stringify(payload).length > 20000) {
+      errors.push({ field: 'payload', message: 'payload exceeds the supported size' });
+    }
+    for (const field of ['term', 'label', 'name', 'title', 'address', 'state', 'category', 'region']) {
+      if (payload[field] !== undefined &&
+          (typeof payload[field] !== 'string' || payload[field].length > 500)) {
+        errors.push({ field: `payload.${field}`, message: `${field} must be a string of at most 500 characters` });
+      } else if (typeof payload[field] === 'string') {
+        normalizedPayload[field] = payload[field].trim();
+      }
+    }
+    if (payload.userId !== undefined &&
+        !['string', 'number'].includes(typeof payload.userId)) {
+      errors.push({ field: 'payload.userId', message: 'userId must be a string or number' });
+    }
+    if (typeof payload.userId === 'number' && !Number.isSafeInteger(payload.userId)) {
+      errors.push({ field: 'payload.userId', message: 'userId must be a safe integer' });
+    }
+  }
+  const metadata = {};
+  textFields.forEach((field) => {
+    const value = body[field];
+    if (value === undefined) return;
+    if (typeof value !== 'string' || value.length > fieldLimits[field]) {
+      errors.push({ field, message: `${field} must be a string of at most ${fieldLimits[field]} characters` });
+    } else {
+      metadata[field] = value.trim();
+    }
+  });
+  if (errors.length) {
+    return res.status(400).json({ success: false, message: 'Invalid analytics event', errors });
+  }
+
   const event = {
-    type: type || 'unknown',
-    payload: payload || {},
-    path: path || '',
-    referrer: referrer || '',
-    userAgent: userAgent || '',
-    sessionId: sessionId || 'anonymous',
+    type: parsedType.value,
+    payload: normalizedPayload,
+    path: metadata.path || '',
+    referrer: metadata.referrer || '',
+    userAgent: metadata.userAgent || '',
+    sessionId: metadata.sessionId || 'anonymous',
     timestamp: new Date().toISOString(),
   };
   pushEvent(event);
@@ -126,8 +174,8 @@ exports.trackEvent = async (req, res) => {
     'view_place',
   ]);
 
-  if (payload?.userId && trackableTypes.has(event.type)) {
-    await updateUserPreferences(payload.userId, payload);
+  if (normalizedPayload.userId && trackableTypes.has(event.type)) {
+    await updateUserPreferences(normalizedPayload.userId, normalizedPayload);
   }
 
   res.status(200).json({ success: true });
