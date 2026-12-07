@@ -61,3 +61,16 @@ test('clear-context rejects malformed session IDs and accepts a valid session', 
   assert.equal(validRes.statusCode, 200);
   assert.deepEqual(validRes.body, { success: true });
 });
+
+test('chatbot evicts the least-recently-used context at its memory bound', () => {
+  chatbotController.clearContext({ body: {} }, makeResponse());
+  for (let index = 0; index < 1005; index += 1) {
+    chatbotController.chat({
+      body: { message: 'hello', sessionId: `bounded-session-${index}` },
+    }, makeResponse());
+  }
+
+  const stats = makeResponse();
+  chatbotController.getStats({}, stats);
+  assert.equal(stats.body.activeContexts, 1000);
+});
