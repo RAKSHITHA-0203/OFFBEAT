@@ -1,6 +1,79 @@
 const mongoose = require('mongoose');
 const Place = require('../models/Place');
 const { enrichPlacesWithImages, getFeaturedImagesForState } = require('../utils/imageEnricher');
+const {
+  isMongoObjectId,
+  parseNonEmptyString,
+} = require('../utils/requestValidation');
+
+const normalizePlaceFields = (body, { required = [] } = {}) => {
+  const data = {};
+  const errors = [];
+  const stringFields = {
+    title: 100,
+    address: 300,
+    description: 5000,
+    extraInfo: 5000,
+  };
+
+  Object.entries(stringFields).forEach(([field, maxLength]) => {
+    if (body[field] === undefined && !required.includes(field)) return;
+    if (['description', 'extraInfo'].includes(field) && body[field] === '') {
+      data[field] = '';
+      return;
+    }
+    const parsed = parseNonEmptyString(body[field], {
+      name: field,
+      maxLength,
+    });
+    if (!parsed.valid) errors.push({ field, message: parsed.error });
+    else data[field] = parsed.value;
+  });
+
+  const arrayFields = [
+    { input: 'addedPhotos', output: 'photos', maxItems: 20, maxLength: 2048 },
+    { input: 'perks', output: 'perks', maxItems: 50, maxLength: 100 },
+  ];
+  arrayFields.forEach(({ input, output, maxItems, maxLength }) => {
+    if (body[input] === undefined) return;
+    if (!Array.isArray(body[input]) || body[input].length > maxItems) {
+      errors.push({ field: input, message: `${input} must be an array of at most ${maxItems} items` });
+      return;
+    }
+    const items = body[input].map((item) =>
+      typeof item === 'string' ? item.trim() : '',
+    );
+    if (items.some((item) => !item || item.length > maxLength)) {
+      errors.push({ field: input, message: `${input} must contain non-empty strings of at most ${maxLength} characters` });
+      return;
+    }
+    data[output] = items;
+  });
+
+  if (body.maxGuests !== undefined) {
+    const value = typeof body.maxGuests === 'string' && /^\d+$/.test(body.maxGuests.trim())
+      ? Number(body.maxGuests)
+      : body.maxGuests;
+    if (!Number.isSafeInteger(value) || value < 1 || value > 10) {
+      errors.push({ field: 'maxGuests', message: 'maxGuests must be an integer from 1 to 10' });
+    } else {
+      data.maxGuests = value;
+    }
+  }
+
+  if (body.price !== undefined) {
+    const value = typeof body.price === 'string' && body.price.trim() !== ''
+      ? Number(body.price)
+      : body.price;
+    if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) {
+      errors.push({ field: 'price', message: 'price must be a non-negative number' });
+    } else {
+      data.price = value;
+    }
+  }
+
+  return { data, errors };
+};
 
 const getBudgetTierFromPrice = (price) => {
   const numericPrice = Number(price);
@@ -7226,34 +7299,27 @@ exports.addPlace = async (req, res) => {
       });
     }
     const userData = req.user;
-    const {
-      title,
-      address,
-      addedPhotos,
-      description,
-      perks,
-      extraInfo,
-      maxGuests,
-      price,
-    } = req.body;
+    if (!userData?.id) {
+      return res.status(401).json({ message: 'You are not authorized to add a place' });
+    }
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const { data, errors } = normalizePlaceFields(body, {
+      required: ['title', 'address'],
+    });
+    if (errors.length) {
+      return res.status(400).json({ message: 'Invalid place data', errors });
+    }
     const place = await Place.create({
       owner: userData.id,
-      title,
-      address,
-      photos: addedPhotos,
-      description,
-      perks,
-      extraInfo,
-      maxGuests,
-      price,
+      ...data,
     });
     res.status(200).json({
       place,
     });
   } catch (err) {
+    console.error('Place creation failed:', err);
     res.status(500).json({
       message: 'Internal server error',
-      error: err,
     });
   }
 };
@@ -7283,40 +7349,38 @@ exports.updatePlace = async (req, res) => {
       });
     }
     const userData = req.user;
-    const userId = userData.id;
-    const {
-      id,
-      title,
-      address,
-      addedPhotos,
-      description,
-      perks,
-      extraInfo,
-      maxGuests,
-      price,
-    } = req.body;
+    if (!userData?.id) {
+      return res.status(401).json({ message: 'You are not authorized to update a place' });
+    }
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const { id } = body;
+    if (!isMongoObjectId(id)) {
+      return res.status(400).json({ message: 'id must be a valid place ID' });
+    }
+    const { data, errors } = normalizePlaceFields(body);
+    if (errors.length) {
+      return res.status(400).json({ message: 'Invalid place data', errors });
+    }
+    if (Object.keys(data).length === 0) {
+      return res.status(400).json({ message: 'At least one place field must be provided' });
+    }
 
     const place = await Place.findById(id);
-    if (userId === place.owner.toString()) {
-      place.set({
-        title,
-        address,
-        photos: addedPhotos,
-        description,
-        perks,
-        extraInfo,
-        maxGuests,
-        price,
-      });
-      await place.save();
-      res.status(200).json({
-        message: 'place updated!',
-      });
+    if (!place) {
+      return res.status(404).json({ message: 'Place not found' });
     }
+    if (String(userData.id) !== String(place.owner)) {
+      return res.status(403).json({ message: 'You are not authorized to update this place' });
+    }
+    place.set(data);
+    await place.save();
+    return res.status(200).json({
+      message: 'place updated!',
+    });
   } catch (err) {
+    console.error('Place update failed:', err);
     res.status(500).json({
       message: 'Internal server error',
-      error: err,
     });
   }
 };
