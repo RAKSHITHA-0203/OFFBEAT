@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { getCategoryImages } = require('../controllers/datasetController');
+const datasetController = require('../controllers/datasetController');
 
 const makeResponse = () => ({
   statusCode: 200,
@@ -26,7 +26,9 @@ test('category image lookup resolves traversal-like names only under its asset r
   };
   try {
     const res = makeResponse();
-    await getCategoryImages({ params: { category: '../../../../api/data' } }, res);
+    await datasetController.getCategoryImages({
+      params: { category: '../../../../api/data' },
+    }, res);
 
     const categoryRoot = path.resolve(
       __dirname,
@@ -43,6 +45,29 @@ test('category image lookup resolves traversal-like names only under its asset r
 
 test('category image lookup rejects excessive route parameters', async () => {
   const res = makeResponse();
-  await getCategoryImages({ params: { category: 'x'.repeat(101) } }, res);
+  await datasetController.getCategoryImages({
+    params: { category: 'x'.repeat(101) },
+  }, res);
   assert.equal(res.statusCode, 400);
+});
+
+test('dataset endpoints return stable error codes rather than internal exception text', async () => {
+  const originalExistsSync = fs.existsSync;
+  const originalConsoleError = console.error;
+  fs.existsSync = () => {
+    throw new Error('private filesystem details');
+  };
+  console.error = () => {};
+  try {
+    const hiddenPlacesResponse = makeResponse();
+    await datasetController.getHiddenPlaces({
+      query: {},
+    }, hiddenPlacesResponse);
+    assert.equal(hiddenPlacesResponse.statusCode, 500);
+    assert.equal(hiddenPlacesResponse.body.error, 'internal_error');
+    assert.equal(JSON.stringify(hiddenPlacesResponse.body).includes('private filesystem details'), false);
+  } finally {
+    fs.existsSync = originalExistsSync;
+    console.error = originalConsoleError;
+  }
 });

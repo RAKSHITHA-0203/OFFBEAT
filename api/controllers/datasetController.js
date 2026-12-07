@@ -133,10 +133,10 @@ exports.getManifest = async (req, res) => {
       manifest,
     });
   } catch (err) {
-    console.log(err);
+    console.error('Dataset manifest request failed:', err);
     res.status(500).json({
       message: 'Error fetching manifest',
-      error: err.message,
+      error: 'internal_error',
     });
   }
 };
@@ -152,10 +152,10 @@ exports.getCategories = async (req, res) => {
       categories,
     });
   } catch (err) {
-    console.log(err);
+    console.error('Dataset categories request failed:', err);
     res.status(500).json({
       message: 'Error fetching categories',
-      error: err.message,
+      error: 'internal_error',
     });
   }
 };
@@ -225,10 +225,10 @@ exports.getCategoryImages = async (req, res) => {
       images,
     });
   } catch (err) {
-    console.log(err);
+    console.error('Dataset category images request failed:', err);
     res.status(500).json({
       message: 'Error fetching category images',
-      error: err.message,
+      error: 'internal_error',
     });
   }
 };
@@ -326,10 +326,10 @@ exports.getHiddenPlaces = async (req, res) => {
       places: paged,
     });
   } catch (err) {
-    console.log(err);
+    console.error('Hidden places request failed:', err);
     res.status(500).json({
       message: 'Error fetching hidden places',
-      error: err.message,
+      error: 'internal_error',
     });
   }
 };
