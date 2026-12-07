@@ -1,4 +1,9 @@
 const Place = require('../models/Place');
+const {
+  escapeRegex,
+  isMongoObjectId,
+  parseIntegerQuery,
+} = require('../utils/requestValidation');
 
 // Calculate similarity between two properties
 const calculatePropertySimilarity = (prop1, prop2) => {
@@ -34,7 +39,19 @@ const calculatePropertySimilarity = (prop1, prop2) => {
 exports.getSimilarProperties = async (req, res) => {
   try {
     const { id } = req.params;
-    const limit = parseInt(req.query.limit) || 6;
+    if (!isMongoObjectId(id)) {
+      return res.status(400).json({ error: 'id must be a valid place ID' });
+    }
+    const parsedLimit = parseIntegerQuery(req.query.limit, {
+      defaultValue: 6,
+      min: 1,
+      max: 20,
+      name: 'limit',
+    });
+    if (!parsedLimit.valid) {
+      return res.status(400).json({ error: parsedLimit.error });
+    }
+    const limit = parsedLimit.value;
 
     const currentProperty = await Place.findById(id);
     if (!currentProperty) {
@@ -163,7 +180,10 @@ exports.getPersonalizedRecommendations = async (req, res) => {
       .map(([loc]) => loc);
 
     if (topLocations.length > 0) {
-      query.address = { $regex: topLocations.join('|'), $options: 'i' };
+      query.address = {
+        $regex: topLocations.map(escapeRegex).join('|'),
+        $options: 'i',
+      };
     }
 
     // Prefer similar price range (with 30% buffer)
@@ -182,7 +202,12 @@ exports.getPersonalizedRecommendations = async (req, res) => {
     if (recommendations.length < 8) {
       recommendations = await Place.find({
         $or: [
-          { address: { $regex: topLocations.join('|'), $options: 'i' } },
+          {
+            address: {
+              $regex: topLocations.map(escapeRegex).join('|'),
+              $options: 'i',
+            },
+          },
           { perks: { $in: Object.keys(preferences.perks) } }
         ]
       }).limit(12);
@@ -217,7 +242,16 @@ exports.getPersonalizedRecommendations = async (req, res) => {
 // Track user interactions for better recommendations
 exports.trackInteraction = async (req, res) => {
   try {
-    const { placeId, action } = req.body; // action: view, favorite, search
+    const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body)
+      ? req.body
+      : {};
+    const { placeId, action } = body;
+    if (!['view', 'favorite', 'search'].includes(action)) {
+      return res.status(400).json({ error: 'action must be view, favorite, or search' });
+    }
+    if (placeId !== undefined && !isMongoObjectId(placeId)) {
+      return res.status(400).json({ error: 'placeId must be a valid place ID' });
+    }
     const userId = req.user?.id;
 
     // Store in analytics (will be used for ML later)
@@ -242,7 +276,16 @@ exports.trackInteraction = async (req, res) => {
 // Get trending properties based on views and bookings
 exports.getTrending = async (req, res) => {
   try {
-    const limit = parseInt(req.query.limit) || 12;
+    const parsedLimit = parseIntegerQuery(req.query.limit, {
+      defaultValue: 12,
+      min: 1,
+      max: 50,
+      name: 'limit',
+    });
+    if (!parsedLimit.valid) {
+      return res.status(400).json({ error: parsedLimit.error });
+    }
+    const limit = parsedLimit.value;
 
     // Get properties with recent activity
     const trending = await Place.aggregate([
