@@ -10,7 +10,31 @@ const {
   parseOptionalInteger,
   parseOptionalBoolean,
   parseOptionalBodyFields,
+  isMongoObjectId,
+  escapeRegex,
+  parseEmail,
 } = require('../utils/requestValidation');
+
+test('parseEmail validates and normalizes email addresses', () => {
+  assert.deepEqual(parseEmail('  Person@Example.com '), {
+    valid: true,
+    value: 'person@example.com',
+    error: null,
+  });
+  assert.equal(parseEmail('missing-at-sign').valid, false);
+  assert.equal(parseEmail('person@example').valid, false);
+  assert.equal(parseEmail('person @example.com').valid, false);
+  assert.equal(parseEmail(`${'a'.repeat(249)}@b.com`).valid, false);
+});
+
+test('Mongo IDs and regex literals are validated safely', () => {
+  assert.equal(isMongoObjectId('507f1f77bcf86cd799439011'), true);
+  assert.equal(isMongoObjectId('507F1F77BCF86CD799439011'), true);
+  assert.equal(isMongoObjectId('507f1f77bcf86cd79943901'), false);
+  assert.equal(isMongoObjectId({ $ne: null }), false);
+  assert.equal(escapeRegex('Goa (North).*'), 'Goa \\(North\\)\\.\\*');
+  assert.equal(new RegExp(escapeRegex('.*')).test('arbitrary'), false);
+});
 
 test('parseInteger accepts valid numbers, strings, boundaries and defaults', () => {
   assert.deepEqual(parseInteger('25', { min: 1, max: 100 }), { valid: true, value: 25, error: null });

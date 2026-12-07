@@ -4,6 +4,22 @@ const result = (valid, value = undefined, error = null) => ({
   error,
 });
 
+const isMongoObjectId = (value) =>
+  typeof value === 'string' && /^[a-f\d]{24}$/i.test(value);
+
+const escapeRegex = (value) =>
+  String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+const parseEmail = (value, options = {}) => {
+  const { name = 'email' } = options;
+  const parsed = parseNonEmptyString(value, { name, maxLength: 254 });
+  if (!parsed.valid) return parsed;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(parsed.value)) {
+    return result(false, undefined, `${name} must be a valid email address`);
+  }
+  return result(true, parsed.value.toLowerCase());
+};
+
 const parseInteger = (value, options = {}) => {
   const {
     defaultValue,
@@ -186,6 +202,9 @@ const parseOptionalBodyFields = (body, fields = {}) => {
 };
 
 module.exports = {
+  isMongoObjectId,
+  escapeRegex,
+  parseEmail,
   parseInteger,
   parseIntegerQuery,
   parseBoolean,
