@@ -78,4 +78,30 @@ test('real API routes preserve validation, auth and JSON error response contract
   const recommendations = await recommendationResponse.json();
   assert.equal(recommendations.success, true);
   assert.equal(recommendations.count, recommendations.recommendations.length);
+
+  const excessiveFiles = new FormData();
+  for (let index = 0; index < 11; index += 1) {
+    excessiveFiles.append('photos', new Blob(['image']), `image-${index}.jpg`);
+  }
+  const fileCountResponse = await fetch(`${baseUrl}/upload`, {
+    method: 'POST',
+    body: excessiveFiles,
+  });
+  assert.equal(fileCountResponse.status, 400);
+  assert.deepEqual(await fileCountResponse.json(), {
+    success: false,
+    message: 'Invalid or excessive multipart upload',
+  });
+
+  const excessiveFile = new FormData();
+  excessiveFile.append('photos', new Blob([new Uint8Array(10 * 1024 * 1024 + 1)]), 'large.jpg');
+  const fileSizeResponse = await fetch(`${baseUrl}/upload`, {
+    method: 'POST',
+    body: excessiveFile,
+  });
+  assert.equal(fileSizeResponse.status, 413);
+  assert.deepEqual(await fileSizeResponse.json(), {
+    success: false,
+    message: 'Uploaded file exceeds the 10 MB limit',
+  });
 });
